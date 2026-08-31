@@ -1,0 +1,62 @@
+# Attribution
+
+Stills are © their publishers. Listed so a rights holder can find the source.
+
+- **XCOM: Enemy Unknown** (`01_xcom_enemy_unknown.jpg`) — https://store.steampowered.com/app/200510/XCOM_Enemy_Unknown/
+- **XCOM 2** (`02_xcom2.jpg`) — https://en.wikipedia.org/wiki/XCOM_2
+- **Phoenix Point** (`03_phoenix_point.jpg`) — https://store.steampowered.com/app/839770/Phoenix_Point/
+- **Xenonauts 2** (`04_xenonauts2.jpg`) — https://store.steampowered.com/app/538030/Xenonauts_2/
+- **Jagged Alliance 3** (`05_jagged_alliance_3.jpg`) — https://store.steampowered.com/app/1084160/Jagged_Alliance_3/
+- **Into the Breach** (`06_into_the_breach.jpg`) — https://store.steampowered.com/app/590380/Into_the_Breach/
+- **Invisible, Inc.** (`07_invisible_inc.jpg`) — https://store.steampowered.com/app/243970/Invisible_Inc/
+- **Fire Emblem: Three Houses** (`08_fire_emblem_three_houses.jpg`) — https://www.nintendolife.com/games/nintendo-switch/fire_emblem_three_houses
+- **Fire Emblem Engage** (`09_fire_emblem_engage.jpg`) — https://www.nintendolife.com/games/nintendo-switch/fire_emblem_engage
+- **Wargroove 2** (`10_wargroove2.jpg`) — https://store.steampowered.com/app/1346020/Wargroove_2/
+- **Advance Wars 1+2: Re-Boot Camp** (`11_advance_wars_reboot_camp.jpg`) — https://es.ign.com/advance-wars-12-re-boot-camp/189694/gallery/galeria-de-imagenes-del-las-primeras-impresones-de-advance-wars-12-re-boot-camp
+- **Mario + Rabbids Sparks of Hope** (`12_mario_rabbids_sparks_of_hope.jpg`) — https://www.nintendolife.com/games/nintendo-switch/mario_plus_rabbids_sparks_of_hope
+- **Gears Tactics** (`13_gears_tactics.jpg`) — https://store.steampowered.com/app/1184050/Gears_Tactics/
+- **Battle Brothers** (`14_battle_brothers.jpg`) — https://store.steampowered.com/app/365360/Battle_Brothers/
+- **Wartales** (`15_wartales.jpg`) — https://store.steampowered.com/app/1527950/Wartales/
+- **Darkest Dungeon II** (`16_darkest_dungeon_2.jpg`) — https://store.steampowered.com/app/1940340/Darkest_Dungeon_II/
+- **Frozen Synapse 2** (`17_frozen_synapse_2.jpg`) — https://store.steampowered.com/app/445020/Frozen_Synapse_2/
+- **Breach & Clear** (`18_breach_and_clear.jpg`) — https://store.steampowered.com/app/266130/Breach__Clear/
+- **Door Kickers 2: Task Force North** (`19_door_kickers_2.jpg`) — https://store.steampowered.com/app/1239080/Door_Kickers_2_Task_Force_North/
+- **BATTLETECH** (`20_battletech.jpg`) — https://store.steampowered.com/app/637090/BATTLETECH/
+- **Cosmoteer** (`21_cosmoteer.jpg`) — https://store.steampowered.com/app/799600/Cosmoteer_Starship_Architect__Commander/
+- **Starsector** (`22_starsector.jpg`) — https://starsector.wiki.gg/wiki/Combat_Screen
+- **FTL: Faster Than Light** (`23_ftl.jpg`) — https://store.steampowered.com/app/212680/FTL_Faster_Than_Light/
+- **Highfleet** (`24_highfleet.jpg`) — https://store.steampowered.com/app/1434950/HighFleet/
+- **Homeworld: Deserts of Kharak** (`25_deserts_of_kharak.jpg`) — https://store.steampowered.com/app/281610/Homeworld_Deserts_of_Kharak/
+- **Gratuitous Space Battles 2** (`26_gsb2.jpg`) — https://store.steampowered.com/app/344840/Gratuitous_Space_Battles_2/
+- **Nexus: The Jupiter Incident** (`27_nexus.jpg`) — https://store.steampowered.com/app/6420/Nexus__The_Jupiter_Incident/
+- **Children of a Dead Earth** (`28_children_of_a_dead_earth.jpg`) — https://store.steampowered.com/app/476530/Children_of_a_Dead_Earth/
+- **Reassembly** (`29_reassembly.jpg`) — https://store.steampowered.com/app/329130/Reassembly/
+- **Endless Sky** (`30_endless_sky.jpg`) — https://store.steampowered.com/app/404410/Endless_Sky/
+- **Space Haven** (`31_space_haven.jpg`) — https://store.steampowered.com/app/979110/Space_Haven/
+- **Sins of a Solar Empire II** (`32_sins_of_a_solar_empire_2.jpg`) — https://store.steampowered.com/app/1575940/Sins_of_a_Solar_Empire_II/
+- **AI War 2** (`33_ai_war_2.jpg`) — https://store.steampowered.com/app/573410/AI_War_2/
+- **Ultimate Admiral: Dreadnoughts** (`34_ultimate_admiral_dreadnoughts.jpg`) — https://store.steampowered.com/app/1069660/Ultimate_Admiral_Dreadnoughts/
+- **Avorion** (`35_avorion.jpg`) — https://store.steampowered.com/app/445220/Avorion/
+- **Heat Signature** (`36_heat_signature.jpg`) — https://store.steampowered.com/app/268130/Heat_Signature/
+- **Robocraft** (`37_robocraft.jpg`) — https://store.steampowered.com/app/301520/Robocraft/
+- **Cold Waters** (`38_cold_waters.jpg`) — https://store.steampowered.com/app/541210/Cold_Waters/
+- **Barotrauma** (`39_barotrauma.jpg`) — https://store.steampowered.com/app/602960/Barotrauma/
+- **Terra Invicta** (`40_terra_invicta.jpg`) — https://store.steampowered.com/app/1176470/Terra_Invicta/
+- **Age of Empires IV** (`41_ageofempires4.jpg`) — https://store.steampowered.com/app/1466860/Age_of_Empires_IV_Anniversary_Edition/
+- **Company of Heroes 3** (`42_companyofheroes3.jpg`) — https://store.steampowered.com/app/1677280/Company_of_Heroes_3/
+- **Northgard** (`43_northgard.jpg`) — https://store.steampowered.com/app/466560/Northgard_Definitive_Edition/
+- **RimWorld** (`44_rimworld.jpg`) — https://store.steampowered.com/app/294100/RimWorld/
+- **Against the Storm** (`45_againstthestorm.jpg`) — https://store.steampowered.com/app/1336490/Against_the_Storm/
+- **Frostpunk 2** (`46_frostpunk2.jpg`) — https://store.steampowered.com/app/1601580/Frostpunk_2/
+- **Helldivers** (`47_helldivers.jpg`) — https://store.steampowered.com/app/394510/HELLDIVERS_Dive_Harder_Edition/
+- **Alien Swarm: Reactive Drop** (`48_alienswarm.jpg`) — https://store.steampowered.com/app/563560/Alien_Swarm_Reactive_Drop/
+- **Deep Rock Galactic: Survivor** (`49_drgsurvivor.jpg`) — https://store.steampowered.com/app/2321470/Deep_Rock_Galactic_Survivor/
+- **Vampire Survivors** (`50_vampiresurvivors.jpg`) — https://store.steampowered.com/app/1794680/Vampire_Survivors/
+- **Hades II** (`51_hades2.jpg`) — https://en.wikipedia.org/wiki/Hades_II
+- **Divinity: Original Sin 2** (`52_divinityos2.jpg`) — https://store.steampowered.com/app/435150/Divinity_Original_Sin_2__Definitive_Edition/
+- **Baldur's Gate 3** (`53_baldursgate3.jpg`) — https://en.wikipedia.org/wiki/Baldur%27s_Gate_3
+- **Age of Wonders 4** (`54_ageofwonders4.jpg`) — https://store.steampowered.com/app/1669000/Age_of_Wonders_4/
+- **Commandos 3: HD Remaster** (`55_commandos3.jpg`) — https://store.steampowered.com/app/1469170/Commandos_3__HD_Remaster/
+- **Shadow Gambit: The Cursed Crew** (`56_shadowgambit.jpg`) — https://store.steampowered.com/app/1545560/Shadow_Gambit_The_Cursed_Crew/
+- **World of Warships** (`57_worldofwarships.jpg`) — https://store.steampowered.com/app/552990/World_of_Warships/
+- **WARNO** (`58_warno.jpg`) — https://store.steampowered.com/app/1611600/WARNO/

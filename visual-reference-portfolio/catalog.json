@@ -1,0 +1,1638 @@
+{
+  "meta": {
+    "title": "Tactical UI Portfolio",
+    "subtitle": "58 in-game HUDs. Click a still to enlarge. Likes and notes stay in this browser.",
+    "storageKey": "visual-ref-tactical-ui-v1",
+    "searchPlaceholder": "Search title, tag, camera…",
+    "exportStem": "portfolio-notes",
+    "footer": "Viewer code is MIT. Screenshots remain © their publishers — research/criticism, not a grant of rights. J/K previous/next in lightbox when you are not typing. Esc closes. 1 like, 2 dislike."
+  },
+  "clusters": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "grid",
+      "label": "Grid tactics"
+    },
+    {
+      "id": "space",
+      "label": "Space & ships"
+    },
+    {
+      "id": "rts",
+      "label": "RTS & real-time"
+    }
+  ],
+  "items": [
+    {
+      "id": "01",
+      "file": "01_xcom_enemy_unknown.jpg",
+      "game": "XCOM: Enemy Unknown",
+      "year": 2012,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "AP/health pips",
+        "ability bar",
+        "cover shields",
+        "movement path",
+        "dashing cue",
+        "overwatch"
+      ],
+      "why": "Cyan grid overlays, cover shields, and a numbered ability bar turn 3D space into readable AP movement and overwatch decisions.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/200510/ss_bc1d9b2d0bc55566f81d37b20928e48cbc1d769c.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/200510/XCOM_Enemy_Unknown/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "XCOM: Enemy Unknown",
+      "tags": [
+        "AP/health pips",
+        "ability bar",
+        "cover shields",
+        "movement path",
+        "dashing cue",
+        "overwatch"
+      ]
+    },
+    {
+      "id": "02",
+      "file": "02_xcom2.jpg",
+      "game": "XCOM 2",
+      "year": 2016,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "ability bar",
+        "movement range outline",
+        "objectives checklist",
+        "extract timer",
+        "unit nameplate",
+        "weapon silhouette"
+      ],
+      "why": "Objectives, a turn timer, and a glowing movement boundary sit at the edges while the selected soldier’s ability bar drives the turn.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/en/2/22/XCOM_2_screenshot.jpg",
+      "source_page": "https://en.wikipedia.org/wiki/XCOM_2",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "XCOM 2",
+      "tags": [
+        "ability bar",
+        "movement range outline",
+        "objectives checklist",
+        "extract timer",
+        "unit nameplate",
+        "weapon silhouette"
+      ]
+    },
+    {
+      "id": "03",
+      "file": "03_phoenix_point.jpg",
+      "game": "Phoenix Point",
+      "year": 2020,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "AP pips",
+        "willpower bar",
+        "squad portraits",
+        "ability bar",
+        "weapon tooltip",
+        "world-space HP"
+      ],
+      "why": "Selected-unit HP/AP/WP, a squad portrait strip, and a dense weapon tooltip keep limb-shred math next to the battlefield.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/839770/ss_da83e15b8c09bf72c40557073a6e2095fd6177b6.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/839770/Phoenix_Point/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Phoenix Point",
+      "tags": [
+        "AP pips",
+        "willpower bar",
+        "squad portraits",
+        "ability bar",
+        "weapon tooltip",
+        "world-space HP"
+      ]
+    },
+    {
+      "id": "04",
+      "file": "04_xenonauts2.jpg",
+      "game": "Xenonauts 2",
+      "year": 2023,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "time units bar",
+        "squad TU/HP strip",
+        "inventory slots",
+        "end turn",
+        "stance",
+        "floating HP/armor"
+      ],
+      "why": "A classic TU dashboard (ammo, inventory, 54 TU) plus a top-row squad strip tracks every soldier’s remaining action budget.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/538030/fc3d012b364ca4d3965c2b2c853ef0ba52881756/ss_fc3d012b364ca4d3965c2b2c853ef0ba52881756.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/538030/Xenonauts_2/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Xenonauts 2",
+      "tags": [
+        "time units bar",
+        "squad TU/HP strip",
+        "inventory slots",
+        "end turn",
+        "stance",
+        "floating HP/armor"
+      ]
+    },
+    {
+      "id": "05",
+      "file": "05_jagged_alliance_3.jpg",
+      "game": "Jagged Alliance 3",
+      "year": 2023,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "squad AP portraits",
+        "ability hotbar",
+        "limb radial targeting",
+        "range readout",
+        "ammo/condition",
+        "overwatch"
+      ],
+      "why": "A limb radial over the scout plus squad AP portraits and a hotbar make this a dense, overloaded merc-tactics HUD.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1084160/ss_0edc29526ad201a59357234cd77a34a5ba507208.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1084160/Jagged_Alliance_3/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Jagged Alliance 3",
+      "tags": [
+        "squad AP portraits",
+        "ability hotbar",
+        "limb radial targeting",
+        "range readout",
+        "ammo/condition",
+        "overwatch"
+      ]
+    },
+    {
+      "id": "06",
+      "file": "06_into_the_breach.jpg",
+      "game": "Into the Breach",
+      "year": 2018,
+      "camera": "fixed isometric grid",
+      "ui_patterns": [
+        "power grid bar",
+        "end turn",
+        "attack arrows",
+        "danger tiles",
+        "objectives checklist",
+        "unit cards",
+        "tile tooltip"
+      ],
+      "why": "Minimal chrome: attack arrows, striped danger tiles, and a power-grid bar communicate the whole puzzle without a cluttered bar.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/590380/ss_6113590509c195f98fa64cd738df534762e0c358.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/590380/Into_the_Breach/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Into the Breach",
+      "tags": [
+        "power grid bar",
+        "end turn",
+        "attack arrows",
+        "danger tiles",
+        "objectives checklist",
+        "unit cards",
+        "tile tooltip"
+      ]
+    },
+    {
+      "id": "07",
+      "file": "07_invisible_inc.jpg",
+      "game": "Invisible, Inc.",
+      "year": 2015,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "PWR resource",
+        "program bar",
+        "alarm meter",
+        "firewall pips",
+        "vision cones",
+        "end turn",
+        "objectives"
+      ],
+      "why": "Hacking programs, PWR cost, alarm meter, and red vision cones overlay the grid as a stealth-turn computer HUD.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/243970/ss_5bc3599a1531d384933c93e2cc8f5df464ce9bec.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/243970/Invisible_Inc/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Invisible, Inc.",
+      "tags": [
+        "PWR resource",
+        "program bar",
+        "alarm meter",
+        "firewall pips",
+        "vision cones",
+        "end turn",
+        "objectives"
+      ]
+    },
+    {
+      "id": "08",
+      "file": "08_fire_emblem_three_houses.jpg",
+      "game": "Fire Emblem: Three Houses",
+      "year": 2019,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "combat forecast",
+        "hit/crit/atk",
+        "weapon swap",
+        "danger tiles",
+        "unit portrait pins",
+        "trajectory arc"
+      ],
+      "why": "A 1920 combat-forecast panel (Bernadetta vs Thief) plus red danger tiles and a bow arc show commit-before-attack math on the grid.",
+      "source_url": "https://images.nintendolife.com/screenshots/95042/large.jpg",
+      "source_page": "https://www.nintendolife.com/games/nintendo-switch/fire_emblem_three_houses",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Fire Emblem: Three Houses",
+      "tags": [
+        "combat forecast",
+        "hit/crit/atk",
+        "weapon swap",
+        "danger tiles",
+        "unit portrait pins",
+        "trajectory arc"
+      ]
+    },
+    {
+      "id": "09",
+      "file": "09_fire_emblem_engage.jpg",
+      "game": "Fire Emblem Engage",
+      "year": 2023,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "combat forecast",
+        "HP damage preview",
+        "Engage prompt",
+        "range highlight",
+        "weapon triangle",
+        "Break"
+      ],
+      "why": "Dual forecast portraits with Dmg/Hit/Crit, Break, and an Engage prompt sit over the snow grid so players preview the full exchange.",
+      "source_url": "https://images.nintendolife.com/screenshots/131893/large.jpg",
+      "source_page": "https://www.nintendolife.com/games/nintendo-switch/fire_emblem_engage",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Fire Emblem Engage",
+      "tags": [
+        "combat forecast",
+        "HP damage preview",
+        "Engage prompt",
+        "range highlight",
+        "weapon triangle",
+        "Break"
+      ]
+    },
+    {
+      "id": "10",
+      "file": "10_wargroove2.jpg",
+      "game": "Wargroove 2",
+      "year": 2023,
+      "camera": "top-down pixel grid",
+      "ui_patterns": [
+        "CO portrait",
+        "gold/turn",
+        "unit HP numerals",
+        "terrain defense pips",
+        "tile tooltip"
+      ],
+      "why": "Corner CO/gold/turn chrome and on-tile HP numbers keep a GBA-Wars map readable without covering the board.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1346020/ss_f2680e3b18b5a18d9e1f8a6f3634b45d1187908a.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1346020/Wargroove_2/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Wargroove 2",
+      "tags": [
+        "CO portrait",
+        "gold/turn",
+        "unit HP numerals",
+        "terrain defense pips",
+        "tile tooltip"
+      ]
+    },
+    {
+      "id": "11",
+      "file": "11_advance_wars_reboot_camp.jpg",
+      "game": "Advance Wars 1+2: Re-Boot Camp",
+      "year": 2023,
+      "camera": "split combat camera",
+      "ui_patterns": [
+        "CO portraits",
+        "HP segments",
+        "squad HP numeral",
+        "DEF stars",
+        "split attacker/defender"
+      ],
+      "why": "Split-screen combat HUD shows CO portraits, segmented HP, and 10-vs-1 squad strength in a toy-diorama resolution screen.",
+      "source_url": "https://sm.ign.com/t/ign_es/screenshot/default/2023040119362600-12fe5078719c57f58fa7f9a441ece004_kk37.1280.jpg",
+      "source_page": "https://es.ign.com/advance-wars-12-re-boot-camp/189694/gallery/galeria-de-imagenes-del-las-primeras-impresones-de-advance-wars-12-re-boot-camp",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Advance Wars 1+2: Re-Boot Camp",
+      "tags": [
+        "CO portraits",
+        "HP segments",
+        "squad HP numeral",
+        "DEF stars",
+        "split attacker/defender"
+      ]
+    },
+    {
+      "id": "12",
+      "file": "12_mario_rabbids_sparks_of_hope.jpg",
+      "game": "Mario + Rabbids Sparks of Hope",
+      "year": 2022,
+      "camera": "free-move isometric tactics",
+      "ui_patterns": [
+        "squad HP portraits",
+        "ability card",
+        "hit chance",
+        "damage preview",
+        "aim line",
+        "Spark icons"
+      ],
+      "why": "A Dual Slinger ability card, 40% hit chance, and squad HP strip turn free-move tactics into readable card-like orders.",
+      "source_url": "https://images.nintendolife.com/screenshots/129004/large.jpg",
+      "source_page": "https://www.nintendolife.com/games/nintendo-switch/mario_plus_rabbids_sparks_of_hope",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Mario + Rabbids Sparks of Hope",
+      "tags": [
+        "squad HP portraits",
+        "ability card",
+        "hit chance",
+        "damage preview",
+        "aim line",
+        "Spark icons"
+      ]
+    },
+    {
+      "id": "13",
+      "file": "13_gears_tactics.jpg",
+      "game": "Gears Tactics",
+      "year": 2020,
+      "camera": "grid isometric",
+      "ui_patterns": [
+        "AP pips",
+        "ability bar",
+        "cover icons",
+        "overwatch",
+        "objective timer",
+        "weapon/ammo",
+        "end turn"
+      ],
+      "why": "XCOM-like AP pips and ability bar plus Gears cover/overwatch overlays and a 15-turn rescue timer on a dense street fight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1184050/ss_fc50978674ccda8f2e255f5be2e50d6d85d37302.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1184050/Gears_Tactics/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Gears Tactics",
+      "tags": [
+        "AP pips",
+        "ability bar",
+        "cover icons",
+        "overwatch",
+        "objective timer",
+        "weapon/ammo",
+        "end turn"
+      ]
+    },
+    {
+      "id": "14",
+      "file": "14_battle_brothers.jpg",
+      "game": "Battle Brothers",
+      "year": 2017,
+      "camera": "hex isometric",
+      "ui_patterns": [
+        "hex grid",
+        "AP/fatigue/morale",
+        "head/body armor",
+        "ability bar",
+        "initiative queue",
+        "combat log"
+      ],
+      "why": "Token-bust units plus AP, fatigue, split armor, and an initiative queue make a messy, high-lethality hex HUD.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/365360/ss_2ed5eff851e0562800376e4903e9bf3a2dcdde76.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/365360/Battle_Brothers/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Battle Brothers",
+      "tags": [
+        "hex grid",
+        "AP/fatigue/morale",
+        "head/body armor",
+        "ability bar",
+        "initiative queue",
+        "combat log"
+      ]
+    },
+    {
+      "id": "15",
+      "file": "15_wartales.jpg",
+      "game": "Wartales",
+      "year": 2023,
+      "camera": "isometric 3D",
+      "ui_patterns": [
+        "movement perimeter",
+        "engagement stripes",
+        "floating HP",
+        "distance tooltip",
+        "melee lock icons"
+      ],
+      "why": "A white move perimeter and red/white engagement stripes communicate melee lock-in with almost no chrome.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1527950/ss_184553d9a5ca514c9fcb11cd8931d5e2f6635223.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1527950/Wartales/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Wartales",
+      "tags": [
+        "movement perimeter",
+        "engagement stripes",
+        "floating HP",
+        "distance tooltip",
+        "melee lock icons"
+      ]
+    },
+    {
+      "id": "16",
+      "file": "16_darkest_dungeon_2.jpg",
+      "game": "Darkest Dungeon II",
+      "year": 2023,
+      "camera": "side-view ranks",
+      "ui_patterns": [
+        "skill bar",
+        "rank targeting dots",
+        "initiative portraits",
+        "HP bars",
+        "crit/dmg tooltip",
+        "pass/swap"
+      ],
+      "why": "Rank dots under Thrown Dagger plus a round tracker show positional squad tactics without a floor grid.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1940340/ss_bc4c7aec5704ed4108a181ec9a790c3fea4a9f12.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1940340/Darkest_Dungeon_II/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Darkest Dungeon II",
+      "tags": [
+        "skill bar",
+        "rank targeting dots",
+        "initiative portraits",
+        "HP bars",
+        "crit/dmg tooltip",
+        "pass/swap"
+      ]
+    },
+    {
+      "id": "17",
+      "file": "17_frozen_synapse_2.jpg",
+      "game": "Frozen Synapse 2",
+      "year": 2018,
+      "camera": "top-down planning",
+      "ui_patterns": [
+        "path nodes",
+        "fire lines",
+        "timeline slider",
+        "PRIME commit",
+        "minimap",
+        "unit AI panel"
+      ],
+      "why": "Simultaneous-turn planning: path nodes, fire lines, a 1–4s timeline, and a PRIME button instead of classic AP pips.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/445020/ss_be6527f0e966f091304b48ed1e0dce5af2accb4f.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/445020/Frozen_Synapse_2/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Frozen Synapse 2",
+      "tags": [
+        "path nodes",
+        "fire lines",
+        "timeline slider",
+        "PRIME commit",
+        "minimap",
+        "unit AI panel"
+      ]
+    },
+    {
+      "id": "18",
+      "file": "18_breach_and_clear.jpg",
+      "game": "Breach & Clear",
+      "year": 2013,
+      "camera": "top-down isometric",
+      "ui_patterns": [
+        "squad portraits",
+        "position not set",
+        "movement pips",
+        "path line",
+        "BREACH execute",
+        "health bars"
+      ],
+      "why": "Planning-phase HUD: unset-position warnings, circular move pips, and a BREACH button to commit simultaneous orders.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/266130/ss_47d0f8a405d2d662533aa644f38db77a1ecb1343.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/266130/Breach__Clear/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Breach & Clear",
+      "tags": [
+        "squad portraits",
+        "position not set",
+        "movement pips",
+        "path line",
+        "BREACH execute",
+        "health bars"
+      ]
+    },
+    {
+      "id": "19",
+      "file": "19_door_kickers_2.jpg",
+      "game": "Door Kickers 2: Task Force North",
+      "year": 2020,
+      "camera": "top-down real-time tactics",
+      "ui_patterns": [
+        "path waypoints",
+        "ghost preview",
+        "play/pause",
+        "sniper support",
+        "squad groups",
+        "LOS lines"
+      ],
+      "why": "Waypoint paths, ghost silhouettes, and a play/pause clock show plan-then-execute CQB without a turn clock.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1239080/ss_5cf03dc7a0ee5f05acef849354fea30309aa0d02.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1239080/Door_Kickers_2_Task_Force_North/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "Door Kickers 2: Task Force North",
+      "tags": [
+        "path waypoints",
+        "ghost preview",
+        "play/pause",
+        "sniper support",
+        "squad groups",
+        "LOS lines"
+      ]
+    },
+    {
+      "id": "20",
+      "file": "20_battletech.jpg",
+      "game": "BATTLETECH",
+      "year": 2018,
+      "camera": "tactical isometric",
+      "ui_patterns": [
+        "component damage diagram",
+        "initiative phases",
+        "ability bar",
+        "weapon hit table",
+        "evasion pips",
+        "heat/stability"
+      ],
+      "why": "Paper-doll mech damage, initiative phases 1–5, and a weapon table make a simulation-heavy, overloaded combat HUD.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/637090/ss_7552f834224513ed871017e70f951ced1eeea62f.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/637090/BATTLETECH/",
+      "cluster": "grid",
+      "cluster_label": "Grid tactics",
+      "title": "BATTLETECH",
+      "tags": [
+        "component damage diagram",
+        "initiative phases",
+        "ability bar",
+        "weapon hit table",
+        "evasion pips",
+        "heat/stability"
+      ]
+    },
+    {
+      "id": "21",
+      "file": "21_cosmoteer.jpg",
+      "game": "Cosmoteer",
+      "year": 2022,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "module grid",
+        "weapon groups",
+        "selection brackets",
+        "mission log",
+        "circular minimap",
+        "time controls"
+      ],
+      "why": "Closest analog to Infinite Empire: paused modular-ship combat with command bar, ship silhouette, targeting brackets, and a radar while two grid-built hulls trade beams.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/799600/ss_2f0cd77599a8d8d8bb0687c405c717830e947d70.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/799600/Cosmoteer_Starship_Architect__Commander/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Cosmoteer",
+      "tags": [
+        "module grid",
+        "weapon groups",
+        "selection brackets",
+        "mission log",
+        "circular minimap",
+        "time controls"
+      ]
+    },
+    {
+      "id": "22",
+      "file": "22_starsector.jpg",
+      "game": "Starsector",
+      "year": 2013,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "weapon groups",
+        "flux/hull bars",
+        "fleet command points",
+        "range rings",
+        "buff list",
+        "per-ship nameplates"
+      ],
+      "why": "Gold-standard dense 2D fleet HUD: linked/autofire weapon groups, flux vs hull, command points, and range arcs on a paused battlefield.",
+      "source_url": "https://starsector.wiki.gg/images/8/8d/Combat_-_Tactical_Layer.png",
+      "source_page": "https://starsector.wiki.gg/wiki/Combat_Screen",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Starsector",
+      "tags": [
+        "weapon groups",
+        "flux/hull bars",
+        "fleet command points",
+        "range rings",
+        "buff list",
+        "per-ship nameplates"
+      ]
+    },
+    {
+      "id": "23",
+      "file": "23_ftl.jpg",
+      "game": "FTL: Faster Than Light",
+      "year": 2012,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "room grid",
+        "power pips",
+        "weapon charge slots",
+        "crew list",
+        "target panel",
+        "resource ticker"
+      ],
+      "why": "Sparse-but-complete systems HUD: reactor pips, room hazards, crew bars, and a dedicated TARGET window over a readable ship cross-section.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/212680/ss_779ba1fda143fc42a8eb1212830ad855422e84ad.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/212680/FTL_Faster_Than_Light/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "FTL: Faster Than Light",
+      "tags": [
+        "room grid",
+        "power pips",
+        "weapon charge slots",
+        "crew list",
+        "target panel",
+        "resource ticker"
+      ]
+    },
+    {
+      "id": "24",
+      "file": "24_highfleet.jpg",
+      "game": "Highfleet",
+      "year": 2021,
+      "camera": "side-on tactical 2D",
+      "ui_patterns": [
+        "diegetic instrument panels",
+        "ship schematics",
+        "ammo belts",
+        "world-space labels",
+        "dual-ship telemetry"
+      ],
+      "why": "Dense industrial combat HUD with paired ship schematics, special-shell belts, HP callouts, and analog telemetry over a live engagement.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1434950/ss_828e380066e1d0b7f0e4ffcb6a4486fdde7024c7.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1434950/HighFleet/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Highfleet",
+      "tags": [
+        "diegetic instrument panels",
+        "ship schematics",
+        "ammo belts",
+        "world-space labels",
+        "dual-ship telemetry"
+      ]
+    },
+    {
+      "id": "25",
+      "file": "25_deserts_of_kharak.jpg",
+      "game": "Homeworld: Deserts of Kharak",
+      "year": 2016,
+      "camera": "isometric 3D tactical",
+      "ui_patterns": [
+        "world-space unit labels",
+        "objectives checklist",
+        "resource bar",
+        "combat alerts",
+        "event timer"
+      ],
+      "why": "Homeworld-family tactical overlay: carrier/hero nameplates in world space, objectives, RU/pop, and a storm-arrival timer without burying the battlefield.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281610/ss_466dedb61352f95e0dc52a589a2b29320db6ebbd.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/281610/Homeworld_Deserts_of_Kharak/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Homeworld: Deserts of Kharak",
+      "tags": [
+        "world-space unit labels",
+        "objectives checklist",
+        "resource bar",
+        "combat alerts",
+        "event timer"
+      ]
+    },
+    {
+      "id": "26",
+      "file": "26_gsb2.jpg",
+      "game": "Gratuitous Space Battles 2",
+      "year": 2015,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "module grid",
+        "circular hull/armor/shield gauges",
+        "orders button",
+        "minimap",
+        "combat log",
+        "playback speed"
+      ],
+      "why": "Spectator-admiral HUD: selected destroyer module rack, four circular integrity gauges, firing-arc overlays, and a ship-tooltip in a chaotic fleet fight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/344840/ss_1e78398a5a8db8be4828107ef1aa9aa517975ab7.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/344840/Gratuitous_Space_Battles_2/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Gratuitous Space Battles 2",
+      "tags": [
+        "module grid",
+        "circular hull/armor/shield gauges",
+        "orders button",
+        "minimap",
+        "combat log",
+        "playback speed"
+      ]
+    },
+    {
+      "id": "27",
+      "file": "27_nexus.jpg",
+      "game": "Nexus: The Jupiter Incident",
+      "year": 2004,
+      "camera": "3D tactical fleet",
+      "ui_patterns": [
+        "group status list",
+        "system tabs",
+        "weapon/shield/engine modules",
+        "F-key command bar",
+        "unit roster"
+      ],
+      "why": "Classic dense fleet-systems HUD: grouped ships, per-module shield/weapon/support/engine tabs, and a full unit/device roster around a station fight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6420/ss_a6294191917b751c12731b4df434b65ed4ff9e06.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/6420/Nexus__The_Jupiter_Incident/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Nexus: The Jupiter Incident",
+      "tags": [
+        "group status list",
+        "system tabs",
+        "weapon/shield/engine modules",
+        "F-key command bar",
+        "unit roster"
+      ]
+    },
+    {
+      "id": "28",
+      "file": "28_children_of_a_dead_earth.jpg",
+      "game": "Children of a Dead Earth",
+      "year": 2016,
+      "camera": "3D orbital tactical",
+      "ui_patterns": [
+        "module damage list",
+        "heat/armor overlay",
+        "range scale",
+        "relative-velocity readout",
+        "battle notifications"
+      ],
+      "why": "Hard-sci-fi systems HUD: per-module disable states, color-coded armor grid on the hull, and a km-scale velocity/range ladder during a drone swarm.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/476530/ss_80349e6690d2957ac9a6eb80e0f6d5a3e3f1ced8.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/476530/Children_of_a_Dead_Earth/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Children of a Dead Earth",
+      "tags": [
+        "module damage list",
+        "heat/armor overlay",
+        "range scale",
+        "relative-velocity readout",
+        "battle notifications"
+      ]
+    },
+    {
+      "id": "29",
+      "file": "29_reassembly.jpg",
+      "game": "Reassembly",
+      "year": 2015,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "fleet orders",
+        "target card",
+        "resource meters",
+        "minimap",
+        "targeting boxes"
+      ],
+      "why": "Sparse modular-combat HUD: own-ship and target cards, Engage My Target orders, and red wireframe boxes over a voxel-built fleet brawl.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/329130/ss_afa92e3b6035c045ef4b1f4093e7553848473b5a.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/329130/Reassembly/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Reassembly",
+      "tags": [
+        "fleet orders",
+        "target card",
+        "resource meters",
+        "minimap",
+        "targeting boxes"
+      ]
+    },
+    {
+      "id": "30",
+      "file": "30_endless_sky.jpg",
+      "game": "Endless Sky",
+      "year": 2015,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "circular radar",
+        "target silhouette",
+        "hull/shield rings",
+        "event log",
+        "in-world nameplates"
+      ],
+      "why": "Clean sparse combat HUD: radar, bounty-target card, player silhouette with status rings, and a text log that stays out of the fight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_c7f18a682e8df27368c2c6a421624a395719c6c5.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/404410/Endless_Sky/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Endless Sky",
+      "tags": [
+        "circular radar",
+        "target silhouette",
+        "hull/shield rings",
+        "event log",
+        "in-world nameplates"
+      ]
+    },
+    {
+      "id": "31",
+      "file": "31_space_haven.jpg",
+      "game": "Space Haven",
+      "year": 2020,
+      "camera": "isometric 2.5D",
+      "ui_patterns": [
+        "crew portraits",
+        "system readiness",
+        "resource ticker",
+        "build tools",
+        "time controls",
+        "module rooms"
+      ],
+      "why": "Colony-ship systems HUD: crew bars, jump readiness, resource counts, and a visible tile-grid interior — builder-plus-crew contrast for Cosmoteer-likes.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/979110/ss_b1f27d81832ec796dbeeae639e6706b746813407.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/979110/Space_Haven/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Space Haven",
+      "tags": [
+        "crew portraits",
+        "system readiness",
+        "resource ticker",
+        "build tools",
+        "time controls",
+        "module rooms"
+      ]
+    },
+    {
+      "id": "32",
+      "file": "32_sins_of_a_solar_empire_2.jpg",
+      "game": "Sins of a Solar Empire II",
+      "year": 2024,
+      "camera": "3D orbital RTS",
+      "ui_patterns": [
+        "selected-unit stat panel",
+        "weapon DPS list",
+        "build grid",
+        "resource ticker",
+        "minimap",
+        "order buttons"
+      ],
+      "why": "Dense 4X-RTS capital HUD: shield/armor/hull/antimatter bars, per-weapon DPS, military build grid, and fleet icons on a selected battlecruiser.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1575940/ss_3bb2cd263b268d884ea04462daab852e89c976ac.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1575940/Sins_of_a_Solar_Empire_II/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Sins of a Solar Empire II",
+      "tags": [
+        "selected-unit stat panel",
+        "weapon DPS list",
+        "build grid",
+        "resource ticker",
+        "minimap",
+        "order buttons"
+      ]
+    },
+    {
+      "id": "33",
+      "file": "33_ai_war_2.jpg",
+      "game": "AI War 2",
+      "year": 2019,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "dense tooltip",
+        "unit stacking",
+        "resource ticker",
+        "fleet sidebar",
+        "stance buttons"
+      ],
+      "why": "Maximum-density tactical tooltip: stacked unit counts, hull/shields/armor/energy, weapon range/DPS, and fleet stance on a packed planet battle.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/573410/ss_3218be2f8b96ba4d032e0f371daa37b4f4c81f43.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/573410/AI_War_2/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "AI War 2",
+      "tags": [
+        "dense tooltip",
+        "unit stacking",
+        "resource ticker",
+        "fleet sidebar",
+        "stance buttons"
+      ]
+    },
+    {
+      "id": "34",
+      "file": "34_ultimate_admiral_dreadnoughts.jpg",
+      "game": "Ultimate Admiral: Dreadnoughts",
+      "year": 2023,
+      "camera": "oblique top-down 3D",
+      "ui_patterns": [
+        "division cards",
+        "ship class labels",
+        "event log",
+        "time compression",
+        "world-space BB/DD tags"
+      ],
+      "why": "Naval battle-line HUD: expandable division cards, hull bars, sighting log, and BB/BC/CL/DD tags over a formed fleet — ship-builder tactics at sea.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1069660/ss_6c4648f5c06d56b3c321f469cb56a4ea9fa13f9c.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1069660/Ultimate_Admiral_Dreadnoughts/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Ultimate Admiral: Dreadnoughts",
+      "tags": [
+        "division cards",
+        "ship class labels",
+        "event log",
+        "time compression",
+        "world-space BB/DD tags"
+      ]
+    },
+    {
+      "id": "35",
+      "file": "35_avorion.jpg",
+      "game": "Avorion",
+      "year": 2020,
+      "camera": "3D builder workspace",
+      "ui_patterns": [
+        "block hotbar",
+        "stat sidebar",
+        "resource costs",
+        "symmetry mirrors",
+        "ghost-block preview"
+      ],
+      "why": "3D modular ship-builder HUD: live mass/HP/energy deltas, XYZ mirrors, numbered block palette, and a ghost block with cost — construction contrast to combat HUDs.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/445220/ss_c193c0313144967725034c8f9ba4d378dd801e77.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/445220/Avorion/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Avorion",
+      "tags": [
+        "block hotbar",
+        "stat sidebar",
+        "resource costs",
+        "symmetry mirrors",
+        "ghost-block preview"
+      ]
+    },
+    {
+      "id": "36",
+      "file": "36_heat_signature.jpg",
+      "game": "Heat Signature",
+      "year": 2017,
+      "camera": "top-down 2D",
+      "ui_patterns": [
+        "diegetic room tints",
+        "keycard icons",
+        "line-of-sight beam",
+        "selection arrow",
+        "in-world status"
+      ],
+      "why": "Sparse boarding HUD: color-coded rooms, keycard callouts, and a LOS beam with almost no chrome — the opposite pole from Starsector/Highfleet.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268130/ss_e33b87b6ad40870378169086b28923ddae2e33ee.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/268130/Heat_Signature/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Heat Signature",
+      "tags": [
+        "diegetic room tints",
+        "keycard icons",
+        "line-of-sight beam",
+        "selection arrow",
+        "in-world status"
+      ]
+    },
+    {
+      "id": "37",
+      "file": "37_robocraft.jpg",
+      "game": "Robocraft",
+      "year": 2017,
+      "camera": "3D hangar builder",
+      "ui_patterns": [
+        "CPU budget bar",
+        "mass/health stats",
+        "weapon hotkeys",
+        "center-of-mass marker",
+        "symmetry guides"
+      ],
+      "why": "Voxel-builder constraint HUD: CPU budget, total health/shield/mass, weapon slots 1–2, and an in-world center-of-mass laser — Super-Mechs-class modular contrast.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/301520/ss_6a26dd763af3fcddba2c02fc762fa144d988becb.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/301520/Robocraft/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Robocraft",
+      "tags": [
+        "CPU budget bar",
+        "mass/health stats",
+        "weapon hotkeys",
+        "center-of-mass marker",
+        "symmetry guides"
+      ]
+    },
+    {
+      "id": "38",
+      "file": "38_cold_waters.jpg",
+      "game": "Cold Waters",
+      "year": 2017,
+      "camera": "3D follow + 2D plot",
+      "ui_patterns": [
+        "sonar plot",
+        "target solution",
+        "weapon/TTR data",
+        "damage-control tabs",
+        "compass tape"
+      ],
+      "why": "Naval-sim tactical HUD: course/speed/depth, a 94% firing solution, wire-guided weapon TTR, and a 2D contact plot over the 3D boat.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/541210/ss_46c95327b1b01be82fc93994546a817faf43e4c4.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/541210/Cold_Waters/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Cold Waters",
+      "tags": [
+        "sonar plot",
+        "target solution",
+        "weapon/TTR data",
+        "damage-control tabs",
+        "compass tape"
+      ]
+    },
+    {
+      "id": "39",
+      "file": "39_barotrauma.jpg",
+      "game": "Barotrauma",
+      "year": 2019,
+      "camera": "side-view 2D cutaway",
+      "ui_patterns": [
+        "sonar scope",
+        "ship schematic",
+        "reactor/battery commands",
+        "depth telemetry",
+        "item hotbar"
+      ],
+      "why": "Ship-systems station HUD: color-coded room schematic, active sonar, reactor shutdown / battery toggles, and depth/velocity readouts on a modular sub.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/602960/ss_3f76fab8878cc134ec1e0032ab91797eed96722d.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/602960/Barotrauma/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Barotrauma",
+      "tags": [
+        "sonar scope",
+        "ship schematic",
+        "reactor/battery commands",
+        "depth telemetry",
+        "item hotbar"
+      ]
+    },
+    {
+      "id": "40",
+      "file": "40_terra_invicta.jpg",
+      "game": "Terra Invicta",
+      "year": 2022,
+      "camera": "3D orbital / fleet",
+      "ui_patterns": [
+        "resource ticker",
+        "delta-v panel",
+        "celestial properties",
+        "fleet transfer plan",
+        "hex command buttons"
+      ],
+      "why": "Hard-sci-fi fleet panel (not a cinematic battle): acceleration, remaining delta-v, transfer ETA, and modular radiators beside Saturn — systems contrast for tactical design.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1176470/b26f5a0da1cdd1e514f2ab0d70d8fa965cce4a3a/ss_b26f5a0da1cdd1e514f2ab0d70d8fa965cce4a3a.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1176470/Terra_Invicta/",
+      "cluster": "space",
+      "cluster_label": "Space & ships",
+      "title": "Terra Invicta",
+      "tags": [
+        "resource ticker",
+        "delta-v panel",
+        "celestial properties",
+        "fleet transfer plan",
+        "hex command buttons"
+      ]
+    },
+    {
+      "id": "41",
+      "file": "41_ageofempires4.jpg",
+      "game": "Age of Empires IV",
+      "year": 2021,
+      "camera": "isometric RTS",
+      "ui_patterns": [
+        "slim resource panel",
+        "isometric minimap",
+        "worker allocation counts",
+        "tactical attack alerts"
+      ],
+      "why": "Modern slim RTS HUD that parks economy and map awareness on the edges, leaving the battlefield open.",
+      "source_url": "https://images.steamusercontent.com/ugc/10512150838341883542/6E9688ABDEDC40787733D1E21E7AE2FE18EE02F6/?imw=1920&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+      "source_page": "https://store.steampowered.com/app/1466860/Age_of_Empires_IV_Anniversary_Edition/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Age of Empires IV",
+      "tags": [
+        "slim resource panel",
+        "isometric minimap",
+        "worker allocation counts",
+        "tactical attack alerts"
+      ]
+    },
+    {
+      "id": "42",
+      "file": "42_companyofheroes3.jpg",
+      "game": "Company of Heroes 3",
+      "year": 2023,
+      "camera": "isometric RTS",
+      "ui_patterns": [
+        "command card",
+        "minimap",
+        "selection portraits",
+        "resource strip",
+        "world-space unit icons"
+      ],
+      "why": "High-density Relic HUD with a hotkeyed command grid, circular minimap, and in-world squad status.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1677280/ss_89915712344ee3699dd5e06d126ab7e433eaacb7.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1677280/Company_of_Heroes_3/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Company of Heroes 3",
+      "tags": [
+        "command card",
+        "minimap",
+        "selection portraits",
+        "resource strip",
+        "world-space unit icons"
+      ]
+    },
+    {
+      "id": "43",
+      "file": "43_northgard.jpg",
+      "game": "Northgard",
+      "year": 2018,
+      "camera": "isometric RTS",
+      "ui_patterns": [
+        "top resource bar",
+        "territory minimap",
+        "unit portrait card",
+        "civilian/military roster",
+        "build button"
+      ],
+      "why": "Stylized clan-sim RTS HUD that separates economy, territory, and population lists without covering the tile.",
+      "source_url": "https://images.steamusercontent.com/ugc/17079666512285984903/3EC011BB9E74FA069BCCBCD7A2A5FDC25A7B226F/?imw=1920&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+      "source_page": "https://store.steampowered.com/app/466560/Northgard_Definitive_Edition/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Northgard",
+      "tags": [
+        "top resource bar",
+        "territory minimap",
+        "unit portrait card",
+        "civilian/military roster",
+        "build button"
+      ]
+    },
+    {
+      "id": "44",
+      "file": "44_rimworld.jpg",
+      "game": "RimWorld",
+      "year": 2018,
+      "camera": "top-down colony sim",
+      "ui_patterns": [
+        "colonist portraits",
+        "draft command",
+        "health inspection panel",
+        "alert stack",
+        "architect bar"
+      ],
+      "why": "Colony-combat HUD that layers pawn health, draft orders, and crisis alerts over a top-down fight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/294100/80e383ef19353058791efe17a6485849246c9c17/ss_80e383ef19353058791efe17a6485849246c9c17.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/294100/RimWorld/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "RimWorld",
+      "tags": [
+        "colonist portraits",
+        "draft command",
+        "health inspection panel",
+        "alert stack",
+        "architect bar"
+      ]
+    },
+    {
+      "id": "45",
+      "file": "45_againstthestorm.jpg",
+      "game": "Against the Storm",
+      "year": 2023,
+      "camera": "isometric colony sim",
+      "ui_patterns": [
+        "species portraits",
+        "resource ticker",
+        "build categories",
+        "reputation/impatience bar",
+        "speed controls"
+      ],
+      "why": "Modern colony HUD that compresses multi-species mood and win/loss meters into a slim edge frame.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1336490/ss_c7a8ad6065ddaa4789935d28d99e24c940c2181c.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1336490/Against_the_Storm/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Against the Storm",
+      "tags": [
+        "species portraits",
+        "resource ticker",
+        "build categories",
+        "reputation/impatience bar",
+        "speed controls"
+      ]
+    },
+    {
+      "id": "46",
+      "file": "46_frostpunk2.jpg",
+      "game": "Frostpunk 2",
+      "year": 2024,
+      "camera": "top-down command overlay",
+      "ui_patterns": [
+        "temperature heatmap",
+        "resource ticker",
+        "objective log",
+        "district overlay",
+        "command icons"
+      ],
+      "why": "Tactical command overlay that paints city heat and district status onto the world instead of a classic command card.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1601580/c6ef7c158fb7021f840c9ef00331265b9a34ecf1/ss_c6ef7c158fb7021f840c9ef00331265b9a34ecf1.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1601580/Frostpunk_2/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Frostpunk 2",
+      "tags": [
+        "temperature heatmap",
+        "resource ticker",
+        "objective log",
+        "district overlay",
+        "command icons"
+      ]
+    },
+    {
+      "id": "47",
+      "file": "47_helldivers.jpg",
+      "game": "Helldivers",
+      "year": 2015,
+      "camera": "top-down twin-stick tactics",
+      "ui_patterns": [
+        "squad status bars",
+        "weapon silhouettes",
+        "stratagem timers",
+        "world-space nametags"
+      ],
+      "why": "Original top-down Helldivers squad HUD: loadouts and timers stay on the rim while names sit on the field.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394510/ss_487d792377661b10a8ed2a5765cfcfc6893f7dbb.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/394510/HELLDIVERS_Dive_Harder_Edition/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Helldivers",
+      "tags": [
+        "squad status bars",
+        "weapon silhouettes",
+        "stratagem timers",
+        "world-space nametags"
+      ]
+    },
+    {
+      "id": "48",
+      "file": "48_alienswarm.jpg",
+      "game": "Alien Swarm: Reactive Drop",
+      "year": 2017,
+      "camera": "top-down tactical shooter",
+      "ui_patterns": [
+        "portrait + health ring",
+        "weapon/ammo cluster",
+        "wireframe minimap",
+        "laser reticle",
+        "world-space health bar"
+      ],
+      "why": "Co-op top-down combat HUD with a laser sight, floating HP, and a blueprint minimap.",
+      "source_url": "https://images.steamusercontent.com/ugc/9515703610876810670/F367502E424B791605417171376A2F5255B9ADCF/?imw=1920&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+      "source_page": "https://store.steampowered.com/app/563560/Alien_Swarm_Reactive_Drop/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Alien Swarm: Reactive Drop",
+      "tags": [
+        "portrait + health ring",
+        "weapon/ammo cluster",
+        "wireframe minimap",
+        "laser reticle",
+        "world-space health bar"
+      ]
+    },
+    {
+      "id": "49",
+      "file": "49_drgsurvivor.jpg",
+      "game": "Deep Rock Galactic: Survivor",
+      "year": 2024,
+      "camera": "top-down survivor-like",
+      "ui_patterns": [
+        "circular minimap",
+        "weapon rack",
+        "HP readout",
+        "objective counters",
+        "floating damage numbers"
+      ],
+      "why": "High-intensity survivor HUD that racks four weapon levels under HP while objectives hug the top edge.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2321470/ss_7580f5af5c21da17f7b19b92ca6c6acf8ffb4776.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/2321470/Deep_Rock_Galactic_Survivor/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Deep Rock Galactic: Survivor",
+      "tags": [
+        "circular minimap",
+        "weapon rack",
+        "HP readout",
+        "objective counters",
+        "floating damage numbers"
+      ]
+    },
+    {
+      "id": "50",
+      "file": "50_vampiresurvivors.jpg",
+      "game": "Vampire Survivors",
+      "year": 2022,
+      "camera": "top-down action",
+      "ui_patterns": [
+        "thin XP bar",
+        "item slots",
+        "timer/kill/gold strip",
+        "on-character health bar"
+      ],
+      "why": "Minimal HUD contrast: a one-row header plus a health bar glued to the sprite so the horde stays readable.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1794680/ss_6c55afe36be2a7784bf18cb9b3218321ae2d10e5.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1794680/Vampire_Survivors/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Vampire Survivors",
+      "tags": [
+        "thin XP bar",
+        "item slots",
+        "timer/kill/gold strip",
+        "on-character health bar"
+      ]
+    },
+    {
+      "id": "51",
+      "file": "51_hades2.jpg",
+      "game": "Hades II",
+      "year": 2024,
+      "camera": "isometric action RPG",
+      "ui_patterns": [
+        "corner HP/magick bars",
+        "vertical boon stack",
+        "resource counters",
+        "overlay-minimal combat"
+      ],
+      "why": "Overlay-minimal action HUD: Life/Magick and boons sit in the corners so the arena stays the focus.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/en/5/5d/Hades_II_gameplay.png",
+      "source_page": "https://en.wikipedia.org/wiki/Hades_II",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Hades II",
+      "tags": [
+        "corner HP/magick bars",
+        "vertical boon stack",
+        "resource counters",
+        "overlay-minimal combat"
+      ]
+    },
+    {
+      "id": "52",
+      "file": "52_divinityos2.jpg",
+      "game": "Divinity: Original Sin 2",
+      "year": 2017,
+      "camera": "isometric tactical RPG",
+      "ui_patterns": [
+        "party portraits",
+        "initiative bar",
+        "parchment minimap",
+        "ability hotbar",
+        "AP pips"
+      ],
+      "why": "Overlay-on-world isometric combat HUD with turn order, AP, and a full skill hotbar around a live battlefield.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/ss_34a428cdd26113e8645b77331d9fc82fcc50a4a2.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/435150/Divinity_Original_Sin_2__Definitive_Edition/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Divinity: Original Sin 2",
+      "tags": [
+        "party portraits",
+        "initiative bar",
+        "parchment minimap",
+        "ability hotbar",
+        "AP pips"
+      ]
+    },
+    {
+      "id": "53",
+      "file": "53_baldursgate3.jpg",
+      "game": "Baldur's Gate 3",
+      "year": 2023,
+      "camera": "isometric tactical camera",
+      "ui_patterns": [
+        "circular portrait",
+        "action hotbar",
+        "initiative tracker",
+        "circular minimap",
+        "pathing line"
+      ],
+      "why": "Tactical-camera combat HUD: pathing, target outline, and a D&D action bar without leaving isometric view.",
+      "source_url": "https://upload.wikimedia.org/wikipedia/en/8/87/Baldur%27s_Gate_3_first_combat_encounter.jpg",
+      "source_page": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Baldur's Gate 3",
+      "tags": [
+        "circular portrait",
+        "action hotbar",
+        "initiative tracker",
+        "circular minimap",
+        "pathing line"
+      ]
+    },
+    {
+      "id": "54",
+      "file": "54_ageofwonders4.jpg",
+      "game": "Age of Wonders 4",
+      "year": 2023,
+      "camera": "isometric 4X / tactical",
+      "ui_patterns": [
+        "resource top bar",
+        "quest tracker",
+        "leader portrait hub",
+        "in-world banners",
+        "territory borders"
+      ],
+      "why": "4X map HUD that mixes a slim resource strip with diegetic banners and glowing territory lines.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1669000/5fdcf024343a66fa879c17c6de096bdd79145aa5/ss_5fdcf024343a66fa879c17c6de096bdd79145aa5.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1669000/Age_of_Wonders_4/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Age of Wonders 4",
+      "tags": [
+        "resource top bar",
+        "quest tracker",
+        "leader portrait hub",
+        "in-world banners",
+        "territory borders"
+      ]
+    },
+    {
+      "id": "55",
+      "file": "55_commandos3.jpg",
+      "game": "Commandos 3: HD Remaster",
+      "year": 2022,
+      "camera": "isometric real-time tactics",
+      "ui_patterns": [
+        "hexagonal command icons",
+        "character portrait",
+        "ammo counters",
+        "inventory backpack",
+        "selection hex"
+      ],
+      "why": "Classic stealth-tactics HUD: corner hex portraits and a unit-specific action row that leaves the plaza clear.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1469170/ss_cce3af8cff7694014bd783e752e19668c7d7b8a1.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1469170/Commandos_3__HD_Remaster/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Commandos 3: HD Remaster",
+      "tags": [
+        "hexagonal command icons",
+        "character portrait",
+        "ammo counters",
+        "inventory backpack",
+        "selection hex"
+      ]
+    },
+    {
+      "id": "56",
+      "file": "56_shadowgambit.jpg",
+      "game": "Shadow Gambit: The Cursed Crew",
+      "year": 2023,
+      "camera": "isometric stealth tactics",
+      "ui_patterns": [
+        "squad portraits",
+        "hotkeyed ability orbs",
+        "speed controls",
+        "selected-character card"
+      ],
+      "why": "Modern Mimimi stealth-tactics HUD: numbered crew portraits plus a circular ability row with visible hotkeys.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1545560/ss_82623aed56e92c85b8c0fdb618871162003006c6.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1545560/Shadow_Gambit_The_Cursed_Crew/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "Shadow Gambit: The Cursed Crew",
+      "tags": [
+        "squad portraits",
+        "hotkeyed ability orbs",
+        "speed controls",
+        "selected-character card"
+      ]
+    },
+    {
+      "id": "57",
+      "file": "57_worldofwarships.jpg",
+      "game": "World of Warships",
+      "year": 2015,
+      "camera": "third-person targeting HUD",
+      "ui_patterns": [
+        "capture-point bar",
+        "speed telegraph",
+        "consumable bar",
+        "grid minimap",
+        "detected warning"
+      ],
+      "why": "Vehicle targeting contrast: compass, throttle scale, and a grid minimap over a live gunfight.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/552990/9f38903d525fdce3bdb15691f0b8183eefd05b28/ss_9f38903d525fdce3bdb15691f0b8183eefd05b28.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/552990/World_of_Warships/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "World of Warships",
+      "tags": [
+        "capture-point bar",
+        "speed telegraph",
+        "consumable bar",
+        "grid minimap",
+        "detected warning"
+      ]
+    },
+    {
+      "id": "58",
+      "file": "58_warno.jpg",
+      "game": "WARNO",
+      "year": 2024,
+      "camera": "top-down operational map",
+      "ui_patterns": [
+        "NATO unit cards",
+        "hierarchical formation panel",
+        "territory overlay",
+        "objective tracker",
+        "end-turn bar"
+      ],
+      "why": "Replaces World of Tanks: operational HUD that shows regiment composition as modular vehicle cards on a map.",
+      "source_url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1611600/ss_539bf094c8c2fdaf96332aeddaf143d5d90d712e.1920x1080.jpg",
+      "source_page": "https://store.steampowered.com/app/1611600/WARNO/",
+      "cluster": "rts",
+      "cluster_label": "RTS & real-time",
+      "title": "WARNO",
+      "tags": [
+        "NATO unit cards",
+        "hierarchical formation panel",
+        "territory overlay",
+        "objective tracker",
+        "end-turn bar"
+      ]
+    }
+  ]
+}
