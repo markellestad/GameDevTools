@@ -1,0 +1,52 @@
+# Cutting Room (Streamer Edition) — Optional Advanced Config
+#
+# Most users never need to touch this file! Just open Cutting Room and use the
+# Settings button in your browser (saved to user_settings.json automatically).
+#
+# If you prefer editing TOML, copy this file to `config.toml` and customize below.
+
+[paths]
+# One or more folders where OBS saves VODs and/or where you drop Twitch Clips.
+sources = [
+  # "C:/Users/YourName/Videos/OBS",
+  # "C:/Users/YourName/Downloads/TwitchClips",
+]
+
+[channel]
+name = "My Channel"
+niche = "gaming & Twitch streams"
+tone = "energetic"      # "energetic" | "chill" | "factual"
+links = [
+  # "Watch live on Twitch: https://twitch.tv/yourname",
+  # "Join Discord: https://discord.gg/yourcode",
+]
+
+[shorts]
+max_seconds = 45
+prefill = 5                     # top N Short candidates auto-marked per VOD
+framing = "split_cam"           # "split_cam" | "smart" | "zoom" | "fill" | "letterbox"
+facecam_corner = "bottom_left"  # "bottom_left" | "bottom_right" | "top_left" | "top_right" | "none"
+facecam_w = 0.24                # webcam width fraction of 16:9 frame
+facecam_h = 0.30                # webcam height fraction of 16:9 frame
+facecam_split = 0.34            # top fraction of 9:16 Short used for facecam
+
+[clips]
+max_seconds = 90                # files <= 90s are auto-detected as Twitch Clips
+compilation_min = 3             # minimum clips for a Weekly Compilation
+compilation_days = 7
+
+[thumbnails]
+auto = true
+ai_enhance = false              # true = enhance hero frame with Nano Banana 3 before title overlay
+style = "brass"                 # "brass" | "neon" | "crimson" | "steel"
+
+[llm]
+provider = "gemini_sdk"         # uses Python google-genai SDK + secrets/gemini_key.txt (or GEMINI_API_KEY)
+model = "gemini-4-hydrogen"
+deep_model = "gemini-4-neon"
+image_model = "gemini-nano-banana-3"
+
+[youtube]
+privacy = "private"             # always uploads as private or unlisted drafts (publish in YouTube Studio)
+category = "20"                 # 20 = Gaming
+tags = ["gaming", "twitch", "highlights", "shorts"]

@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutting Room — Streamer Edition</title>
+<style>
+:root {
+  --bg:#f5f6f8; --panel:#ffffff; --panel2:#eef0f4; --line:#dde1e8; --text:#1a1e26; --muted:#5f6878;
+  --accent:#0d8f7a; --accent-ink:#ffffff; --hi:#b7791f; --hi-bg:#fdf1d6; --topic:#0d8f7a; --topic-bg:#d9f3ee;
+  --short:#6b4fd8; --short-bg:#e8e2fb; --clip:#c04080; --clip-bg:#fce4f0; --bad:#c53030;
+  --shadow:0 1px 2px rgba(20,25,35,.06),0 4px 14px rgba(20,25,35,.06);
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg:#0f1115; --panel:#171a20; --panel2:#1f232b; --line:#2b303b; --text:#e7e9ee; --muted:#98a1b0;
+  --accent:#3ecfb2; --accent-ink:#06231d; --hi:#f0b429; --hi-bg:#3a2f12; --topic:#3ecfb2; --topic-bg:#12362f;
+  --short:#b39bff; --short-bg:#2a2347; --clip:#f48fb1; --clip-bg:#3d192b; --bad:#ff7b7b;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.25);
+} }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 "Segoe UI",system-ui,sans-serif; }
+button, input, textarea, select { font:inherit; color:inherit; }
+button { cursor:pointer; border:1px solid var(--line); background:var(--panel); border-radius:8px; padding:6px 12px; }
+button:hover { border-color:var(--muted); }
+button.primary { background:var(--accent); color:var(--accent-ink); border-color:transparent; font-weight:600; }
+button.primary:hover { filter:brightness(1.07); }
+button.quiet { border-color:transparent; background:transparent; color:var(--muted); padding:4px 8px; }
+button.quiet:hover { background:var(--panel2); color:var(--text); }
+button:disabled { opacity:.45; cursor:default; }
+.num { font-variant-numeric:tabular-nums; }
+.muted { color:var(--muted); }
+
+.top { height:54px; display:flex; align-items:center; gap:10px; padding:0 16px; border-bottom:1px solid var(--line);
+  background:var(--panel); position:sticky; top:0; z-index:5; }
+.brand { font-weight:700; font-size:16px; letter-spacing:.2px; display:flex; align-items:center; gap:9px; white-space:nowrap; }
+.brand i { width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg,var(--accent),var(--short)); display:inline-block; }
+.brand small { font-size:11px; font-weight:600; color:var(--muted); padding:1px 7px; border-radius:999px; background:var(--panel2); }
+.top .spacer { flex:1; }
+.dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--hi); margin-left:5px; vertical-align:1px; }
+.pill { display:flex; align-items:center; gap:8px; padding:5px 12px; border-radius:999px; background:var(--panel2);
+  border:1px solid var(--line); max-width:34vw; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer; }
+.pill.busy { border-color:var(--accent); }
+.spin { width:12px; height:12px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--accent);
+  animation:spin .8s linear infinite; flex:none; }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.layout { display:grid; grid-template-columns:300px minmax(0,1fr); height:calc(100% - 54px); }
+aside { border-right:1px solid var(--line); overflow:auto; padding:10px; }
+.rec { display:grid; grid-template-columns:86px 1fr; gap:10px; padding:8px; border-radius:10px; cursor:pointer; border:1px solid transparent; }
+.rec:hover { background:var(--panel); }
+.rec.on { background:var(--panel); border-color:var(--line); box-shadow:var(--shadow); }
+.rec img { width:86px; height:48px; object-fit:cover; border-radius:6px; background:var(--panel2); }
+.rec .t { font-weight:600; font-size:13.5px; }
+.rec .s { font-size:12px; color:var(--muted); }
+.tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; background:var(--panel2); color:var(--muted); margin-right:4px; }
+.tag.ready { background:var(--topic-bg); color:var(--topic); }
+.tag.clip { background:var(--clip-bg); color:var(--clip); }
+.shelf-h { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:12px 8px 6px; }
+
+main { overflow:auto; padding:22px 26px 60px; }
+h1 { font-size:22px; margin:0 0 4px; }
+.sub { color:var(--muted); max-width:90ch; }
+.tabs { display:flex; gap:4px; margin:18px 0 14px; border-bottom:1px solid var(--line); }
+.tab { padding:8px 14px; border:0; background:none; border-radius:8px 8px 0 0; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+.tab.on { color:var(--text); border-bottom-color:var(--accent); font-weight:600; }
+.empty { padding:36px 24px; text-align:center; color:var(--muted); background:var(--panel); border:1px dashed var(--line); border-radius:12px; }
+.empty b { color:var(--text); display:block; font-size:16px; margin-bottom:6px; }
+
+.work { display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,42%); gap:22px; align-items:start; }
+@media (max-width:1150px) { .work { grid-template-columns:1fr; } .side { position:static !important; } }
+.bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:10px 14px; background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; margin-bottom:10px; position:sticky; top:0; z-index:2; box-shadow:var(--shadow); }
+.bar .grow { flex:1; }
+.beat { background:var(--panel); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; }
+.beat.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+.beat.over { border-top:3px solid var(--accent); }
+.row { display:grid; grid-template-columns:18px auto 1fr; gap:4px 10px; align-items:center; padding:10px 12px 2px; cursor:pointer; }
+.row .meta { justify-self:end; }
+.row .title { grid-column:2 / -1; font-size:15px; margin-left:-6px; }
+.grip { cursor:grab; color:var(--muted); user-select:none; font-size:16px; line-height:1; }
+.chips { display:flex; gap:5px; }
+.chip { border-radius:999px; padding:2px 10px; font-size:12px; font-weight:600; border:1px solid var(--line); background:transparent; color:var(--muted); }
+.chip.k.on { background:var(--hi-bg); color:var(--hi); border-color:transparent; }
+.chip.t.on { background:var(--topic-bg); color:var(--topic); border-color:transparent; }
+.chip.s.on { background:var(--short-bg); color:var(--short); border-color:transparent; }
+.title { border:1px solid transparent; background:transparent; border-radius:6px; padding:3px 6px; width:100%; font-weight:600; }
+.title:hover { border-color:var(--line); } .title:focus { outline:none; border-color:var(--accent); background:var(--bg); }
+.meta { color:var(--muted); font-size:12px; white-space:nowrap; }
+.stars { color:var(--hi); letter-spacing:1px; }
+.sum { padding:2px 12px 10px 40px; color:var(--muted); font-size:13px; }
+.shortrow { display:grid; grid-template-columns:auto 1fr auto auto; gap:8px; align-items:center; padding:6px 12px 8px 40px; border-top:1px dashed var(--line); cursor:pointer; }
+.shortrow select, .clipcard select { border:1px solid var(--line); background:var(--panel2); color:var(--text); border-radius:6px; padding:4px 8px; font-size:12.5px; }
+.flag { font-size:11px; color:var(--short); border:1px solid var(--short); border-radius:999px; padding:0 7px; margin-left:6px; }
+.flag.warn { color:var(--hi); border-color:var(--hi); background:var(--hi-bg); }
+.flag.ok { color:var(--topic); border-color:transparent; background:var(--topic-bg); }
+.flag.clip { color:var(--clip); border-color:transparent; background:var(--clip-bg); }
+
+.side { position:sticky; top:0; max-height:calc(100vh - 24px); overflow:auto; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; box-shadow:var(--shadow); }
+.clipcard { display:grid; grid-template-columns:minmax(260px,420px) 1fr; gap:18px; align-items:start; }
+@media (max-width:900px) { .clipcard { grid-template-columns:1fr; } }
+video { width:100%; border-radius:8px; background:#000; display:block; aspect-ratio:16/9; }
+.wave-wrap { margin-top:8px; position:relative; }
+canvas.wave { width:100%; height:56px; display:block; border-radius:8px; background:var(--panel2); border:1px solid var(--line); cursor:pointer; }
+.wave-legend { display:flex; gap:12px; font-size:11px; color:var(--muted); margin-top:4px; align-items:center; }
+.wave-legend i { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+.script span.trimmed { text-decoration:line-through; color:var(--bad); opacity:.65; }
+.tip-acts { margin-top:6px; display:flex; gap:6px; align-items:center; }
+.tip-acts button { padding:2px 9px; font-size:11.5px; }
+.thumb-box { margin-bottom:8px; position:relative; border-radius:8px; overflow:hidden; background:var(--panel2); aspect-ratio:16/9; border:1px solid var(--line); }
+.thumb-box img { width:100%; height:100%; object-fit:cover; display:block; }
+.thumb-box .badge { position:absolute; top:6px; left:6px; font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:999px; background:rgba(5,7,12,.78); color:#fff; }
+.editbox { margin:8px 0 10px; padding:10px; border-radius:8px; background:var(--panel2); border:1px solid var(--line); display:grid; gap:7px; }
+.editbox input, .editbox textarea { width:100%; border:1px solid var(--line); background:var(--bg); border-radius:6px; padding:6px 8px; font-size:12.5px; }
+.editbox textarea { min-height:92px; resize:vertical; }
+.editbox label { font-size:11px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.pv-h { display:flex; align-items:center; gap:8px; margin:12px 0 6px; flex-wrap:wrap; }
+.pv-h b { font-size:15px; }
+.script { max-height:230px; overflow:auto; margin-top:8px; padding:10px 12px; background:var(--panel2); border-radius:8px; font-size:13px; }
+.script span { cursor:pointer; border-radius:4px; padding:1px 2px; } .script span:hover { background:var(--topic-bg); }
+.script span.now { background:var(--topic-bg); color:var(--topic); }
+.acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.seg button { border:0; border-radius:0; padding:4px 10px; background:transparent; color:var(--muted); }
+.seg button.on { background:var(--panel2); color:var(--text); font-weight:600; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px; }
+.item { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; box-shadow:var(--shadow); }
+.item.posted { opacity:.6; } .item.skipped { opacity:.8; }
+.places { display:flex; align-items:center; gap:4px; flex-wrap:wrap; margin:-4px 0 12px; font-size:12.5px; } .places .warn { color:var(--bad); margin-left:8px; }
+.fb { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; font-size:13px; }
+.fb h4 { margin:0 0 4px; font-size:13px; } .fb .meas { color:var(--muted); font-size:12px; margin:4px 0; } .fb .note { color:var(--hi); font-size:12.5px; }
+.tip { padding:7px 9px; margin-top:6px; border-radius:8px; background:var(--panel2); cursor:pointer; border:1px solid transparent; }
+.tip:hover, .tip.on { border-color:var(--hi); } .tip .area { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--hi); margin-right:6px; }
+.tip.keep .area { color:var(--topic); } .script span.mark { background:var(--hi-bg); box-shadow:inset 0 -2px 0 var(--hi); }
+.flag.pay { color:var(--hi); border-color:var(--hi); }
+.script span.pick { background:var(--short-bg); box-shadow:inset 0 -2px 0 var(--short); }
+.pickbar { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px; min-height:30px; font-size:12.5px; color:var(--muted); }
+.pickbar b { color:var(--text); }
+.fbs { margin-bottom:12px; padding:10px 14px; } .fbs summary { cursor:pointer; } .fbs ul { margin:8px 0 0; padding-left:18px; } .fbs li { margin:4px 0; color:var(--muted); font-size:13px; }
+.script s.cut { text-decoration:line-through; color:var(--muted); cursor:pointer; }
+.script s.cut.off { text-decoration:none; color:inherit; box-shadow:inset 0 -1px 0 var(--muted); }
+.script s.cut:hover { background:var(--panel); }
+.verd { float:right; display:inline-flex; gap:3px; margin:0 0 2px 8px; }
+.verd button { padding:0 7px; font-size:11px; border-radius:6px; background:transparent; }
+.verd button.on { background:var(--topic-bg); color:var(--topic); border-color:transparent; }
+.verd button.on.no { background:var(--panel); color:var(--bad); border-color:var(--bad); }
+.coach { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; font-size:13px; }
+.coach input { flex:1; border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:5px 9px; }
+.coach li button { padding:0 4px; font-size:12px; }
+.deep { font-size:11px; color:var(--short); border:1px solid var(--short); border-radius:999px; padding:0 7px; margin-left:6px; }
+.readme { white-space:pre-wrap; max-height:260px; }
+.aside { margin-top:24px; } .aside summary { cursor:pointer; color:var(--muted); font-weight:600; margin-bottom:12px; }
+.item h3 { margin:10px 0 2px; font-size:15px; }
+.kind { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:999px; }
+.kind.archive { background:var(--panel2); color:var(--muted); } .kind.highlights { background:var(--hi-bg); color:var(--hi); }
+.kind.topic { background:var(--topic-bg); color:var(--topic); } .kind.short { background:var(--short-bg); color:var(--short); }
+.kind.compilation { background:var(--clip-bg); color:var(--clip); }
+.item .desc { font-size:12.5px; color:var(--muted); white-space:pre-wrap; max-height:88px; overflow:auto; margin:6px 0 10px; }
+.item.vert video { aspect-ratio:9/16; max-height:420px; width:auto; margin:0 auto; }
+.ytbar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; padding:10px 14px; }
+.ytbar .grow { flex:1; min-width:220px; }
+.yt { font-size:12.5px; margin:0 0 10px; padding:7px 10px; border-radius:8px; background:var(--topic-bg); color:var(--topic); }
+.yt a { color:inherit; font-weight:600; }
+.yt .warn { color:var(--bad); display:block; margin-top:3px; }
+.steps { margin:14px 0 6px; padding-left:22px; } .steps li { margin:0 0 9px; } .steps a { color:var(--accent); }
+.steps .ok { color:var(--topic); font-weight:600; }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; overflow:auto; font:13px/1.5 Consolas,monospace; }
+
+.drawer { position:fixed; right:18px; top:62px; width:min(640px,92vw); max-height:70vh; overflow:auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:12px; z-index:9; display:none; }
+.drawer.open { display:block; }
+.job { border-bottom:1px solid var(--line); padding:8px 2px; } .job:last-child { border-bottom:0; }
+.job .l { display:flex; gap:8px; align-items:center; font-weight:600; }
+.job pre { border:0; background:var(--panel2); padding:8px 10px; margin:6px 0 0; font-size:12px; max-height:180px; }
+.st-failed { color:var(--bad); } .st-done { color:var(--topic); }
+
+dialog { border:1px solid var(--line); border-radius:14px; background:var(--panel); color:var(--text); padding:0; width:min(740px,95vw); max-height:92vh; overflow:auto; box-shadow:var(--shadow); }
+dialog::backdrop { background:rgba(8,10,14,.55); }
+.dlg { padding:20px 22px; }
+.dlg h2 { margin:0 0 4px; font-size:19px; }
+.sec { margin-top:16px; padding-top:14px; border-top:1px solid var(--line); }
+.sec h3 { margin:0 0 8px; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+.fg { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:600px) { .fg { grid-template-columns:1fr; } }
+.field { display:flex; flex-direction:column; gap:4px; margin-bottom:8px; }
+.field label { font-size:12px; font-weight:600; color:var(--muted); }
+.field input, .field textarea, .field select { border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:7px 9px; font-size:13px; width:100%; }
+.field textarea { min-height:66px; resize:vertical; font-family:Consolas,monospace; font-size:12px; }
+.cam-viz { display:flex; align-items:center; gap:14px; margin-top:6px; padding:10px; border-radius:10px; background:var(--panel2); border:1px solid var(--line); }
+.cam-16x9 { width:128px; height:72px; border:1px solid var(--line); border-radius:5px; background:var(--bg); position:relative; flex:none; }
+.cam-box { position:absolute; background:var(--clip); opacity:.78; border-radius:3px; border:1px solid #fff; }
+.cam-9x16 { width:42px; height:74px; border:1px solid var(--line); border-radius:5px; overflow:hidden; display:flex; flex-direction:column; flex:none; }
+.cam-top { background:var(--clip); opacity:.82; }
+.cam-bot { background:var(--topic); opacity:.45; flex:1; }
+.meter { height:8px; background:var(--panel2); border-radius:999px; overflow:hidden; margin:10px 0; }
+.meter i { display:block; height:100%; width:0; background:var(--accent); transition:width .08s linear; }
+.recdot { width:10px; height:10px; border-radius:50%; background:var(--bad); display:inline-block; animation:blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity:.25; } }
+.toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:8px 16px;
+  border-radius:999px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:20; }
+.toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><i></i>Cutting Room <small id="chanTag">Streamer</small></div>
+  <button id="globalOutbox" class="quiet" title="Every ready and staged video across all recordings">All Outbox</button>
+  <div class="spacer"></div>
+  <span id="saved" class="muted"></span>
+  <button id="autopilot" class="primary" title="Ingest all new VODs & Twitch Clips, render Highlights + Shorts + Clip Shorts, make thumbnails, and polish titles">Autopilot: Produce All</button>
+  <button id="compileBtn" title="Stitch your recent Twitch Clips into a single 1080p60 Compilation video">Compile Clips</button>
+  <button id="scan" class="quiet" title="Scan Inbox folders without auto-rendering">Scan</button>
+  <button id="cfgBtn" title="API key, Inbox folders, Channel & Facecam Split-Screen settings">Settings</button>
+  <div id="pill" class="pill" role="button" tabindex="0" title="Show running jobs & logs">Idle</div>
+</div>
+<div class="layout">
+  <aside id="shelf"></aside>
+  <main id="main"></main>
+</div>
+<div id="drawer" class="drawer"></div>
+<dialog id="cfgDlg"><div class="dlg" id="cfgBody"></div></dialog>
+<dialog id="say"><div class="dlg" id="sayBody"></div></dialog>
+<dialog id="yt"><div class="dlg" id="ytBody"></div></dialog>
+<div id="toast" class="toast"></div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = t => { t = Math.round(t); const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+  return h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`; };
+const niceDate = iso => new Date(iso).toLocaleDateString(undefined, {weekday: "short", month: "short", day: "numeric"}) +
+  ", " + new Date(iso).toLocaleTimeString(undefined, {hour: "numeric", minute: "2-digit"});
+const api = async (path, body, raw) => {
+  const r = await fetch(path, body === undefined ? {} : {method: "POST", body: raw ? body : JSON.stringify(body)});
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.statusText);
+  return data;
+};
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2400); };
+
+const FRAME_OPTS = [["split_cam","Facecam Split"],["smart","AI Smart"],["zoom","Zoom 1.35x"],["fill","Fill 9:16"],["letterbox","Letterbox"]];
+const S = {shelf: [], models: {default_label: "Gemini Hydrogen", deep_label: "Gemini Neon", image_label: "Nano Banana 3"},
+  cfg: null, setupShown: false, id: null, rec: null, wave: null, tab: "beats", view: "rec", globalItems: [],
+  sel: null, tight: true, jobs: [], proxyAsked: new Set(), seen: new Set(), yt: {}, editing: new Set(), shortsDefault: "split_cam"};
+
+// ---------------------------------------------------------------- shelf
+async function loadShelf() {
+  const res = await api("/api/shelf");
+  S.shelf = res.recs;
+  if (res.models) S.models = res.models;
+  S.shortsDefault = res.shorts_framing || "split_cam";
+  if (res.channel_name && $("#chanTag")) $("#chanTag").textContent = res.channel_name;
+  if ($("#cfgBtn")) $("#cfgBtn").innerHTML = res.needs_setup ? `Settings<span class="dot" title="Quick setup needed"></span>` : "Settings";
+  const gBtn = $("#globalOutbox");
+  if (gBtn) {
+    const n = (res.total_ready || 0) + (res.total_staged || 0);
+    gBtn.textContent = n ? `All Outbox (${res.total_ready || 0} ready${res.total_staged ? ", " + res.total_staged + " staged" : ""})` : "All Outbox";
+    gBtn.classList.toggle("primary", S.view === "outbox");
+    gBtn.classList.toggle("quiet", S.view !== "outbox");
+  }
+  const row = r => `<div class="rec ${S.view === "rec" && r.id === S.id ? "on" : ""}" data-id="${esc(r.id)}">
+      <img src="/media/thumb/${encodeURIComponent(r.id)}" alt="" loading="lazy">
+      <div><div class="t">${esc(r.is_clip ? r.name.replace(/\.[^.]+$/, "").slice(0, 26) : niceDate(r.start))}</div>
+        <div class="s num">${fmt(r.duration)} · ${r.is_clip ? "Twitch Clip" : (r.narrated ? r.talk + " talk" : r.talk)}</div>
+        <div>${r.is_clip ? `<span class="tag clip">clip</span>` : ""}${r.beats ? `<span class="tag">${r.beats} beats</span>` : ""}${r.ready ? `<span class="tag ready">${r.ready} ready</span>` : ""}${r.staged ? `<span class="tag">${r.staged} on YT</span>` : ""}${r.posted ? `<span class="tag">${r.posted} posted</span>` : ""}${r.audio_mode === "bleed" ? `<span class="tag" style="color:var(--hi)">bleed</span>` : ""}</div>
+      </div></div>`;
+  const clips = S.shelf.filter(r => r.is_clip);
+  const vods = S.shelf.filter(r => !r.is_clip && r.narrated);
+  const silent = S.shelf.filter(r => !r.is_clip && !r.narrated);
+  $("#shelf").innerHTML =
+    (clips.length ? `<div class="shelf-h">Twitch Clips (${clips.length})</div>` + clips.map(row).join("") : "") +
+    (vods.length ? `<div class="shelf-h">Streams & VODs (${vods.length})</div>` + vods.map(row).join("") : "") +
+    (silent.length ? `<div class="shelf-h">Gameplay only (${silent.length})</div>` + silent.map(row).join("") : "") ||
+    `<div class="empty"><b>No recordings yet</b>Open <b>Settings</b> to add your OBS &amp; Twitch Clips folders, then press <b>Autopilot: Produce All</b>.</div>`;
+  document.querySelectorAll(".rec").forEach(el => el.onclick = () => { S.view = "rec"; openRec(el.dataset.id); });
+  if (S.view === "rec" && !S.id && S.shelf.length) openRec((clips[0] || vods[0] || S.shelf[0]).id);
+  if (res.needs_setup && !S.setupShown) { S.setupShown = true; openSettings(); }
+}
+
+// ---------------------------------------------------------------- Settings & First-Run Setup Wizard
+async function openSettings() {
+  try { S.cfg = await api("/api/settings"); } catch (e) { toast(e.message); return; }
+  const c = S.cfg, k = c.gemini_key || {};
+  $("#cfgBody").innerHTML = `<h2>${c.needs_setup ? "Welcome to Cutting Room — Quick Setup" : "Settings"}</h2>
+    <div class="muted">${c.needs_setup ? "Set your Gemini API key and recording folders below, then hit <b>Autopilot: Produce All</b> to turn VODs & Twitch Clips into ready-to-upload YouTube videos." : "Saved automatically to user_settings.json — no config file editing needed."}</div>
+
+    <div class="sec">
+      <h3>1. Gemini AI Key</h3>
+      <div class="muted" style="font-size:12.5px;margin-bottom:8px">Powers smart highlight picking, Shorts hooks, thumbnails, and streamer titles. Get a free or pay-as-you-go key at <a style="color:var(--accent)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="gKey" type="password" placeholder="${k.configured ? "Key saved (" + esc(k.masked) + ") — paste new key to replace" : "Paste your Gemini API key (AIza...)"}" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px">
+        <button id="gKeySave" class="primary">Save Key</button>
+      </div>
+      <div id="gKeySt" class="muted" style="font-size:12px;margin-top:5px">${k.configured ? `<span style="color:var(--topic);font-weight:600">Active: ${esc(k.masked)}</span> (stored locally in secrets/gemini_key.txt)` : "Not configured yet."}</div>
+    </div>
+
+    <div class="sec">
+      <h3>2. Inbox Folders (OBS VODs &amp; Twitch Clips)</h3>
+      <div class="field"><label>One folder path per line (clips &lt;= 90s are auto-detected as Twitch Clips)</label>
+        <textarea id="sSources" placeholder="C:\\Users\\You\\Videos\\OBS&#10;C:\\Users\\You\\Downloads\\TwitchClips">${esc((c.sources || []).join("\n"))}</textarea></div>
+    </div>
+
+    <div class="sec">
+      <h3>3. Channel Identity &amp; Copy Style</h3>
+      <div class="fg">
+        <div class="field"><label>Channel Name</label><input id="sChName" value="${esc(c.channel.name)}"></div>
+        <div class="field"><label>Games / Niche</label><input id="sChNiche" value="${esc(c.channel.niche)}" placeholder="Valorant, FPS & Twitch streams"></div>
+      </div>
+      <div class="fg">
+        <div class="field"><label>Title &amp; Description Tone</label>
+          <select id="sTone">${[["energetic","Energetic Streamer (punchy & high-CTR)"],["chill","Chill Creator (relaxed & conversational)"],["factual","Factual / Direct (no hype)"]].map(([v,l]) => `<option value="${v}" ${c.channel.tone===v?"selected":""}>${l}</option>`).join("")}</select></div>
+        <div class="field"><label>Thumbnail Title Color</label>
+          <select id="sTStyle">${[["brass","Gold / Brass"],["neon","Neon Cyan"],["crimson","Crimson Red"],["steel","Brushed Steel"]].map(([v,l]) => `<option value="${v}" ${c.thumbnails.style===v?"selected":""}>${l}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label>Social Links (one per line, added to every YouTube description)</label>
+        <textarea id="sLinks" placeholder="Watch live on Twitch: https://twitch.tv/yourname&#10;Join Discord: https://discord.gg/yourcode">${esc((c.channel.links || []).join("\n"))}</textarea></div>
+    </div>
+
+    <div class="sec">
+      <h3>4. Shorts &amp; Facecam Split-Screen</h3>
+      <div class="fg">
+        <div class="field"><label>Default 9:16 Short Layout</label>
+          <select id="sFraming">${FRAME_OPTS.map(([v,l]) => `<option value="${v}" ${c.shorts.framing===v?"selected":""}>${l}</option>`).join("")}</select></div>
+        <div class="field"><label>Webcam / Facecam Corner on Stream</label>
+          <select id="sCorner">${[["bottom_left","Bottom-Left"],["bottom_right","Bottom-Right"],["top_left","Top-Left"],["top_right","Top-Right"],["none","No Facecam"]].map(([v,l]) => `<option value="${v}" ${c.shorts.facecam_corner===v?"selected":""}>${l}</option>`).join("")}</select></div>
+      </div>
+      <div class="fg">
+        <div class="field"><label>Facecam Box Size (Width % × Height %)</label>
+          <div style="display:flex;gap:6px"><input id="sCamW" type="number" min="12" max="45" value="${Math.round(c.shorts.facecam_w * 100)}"><input id="sCamH" type="number" min="12" max="50" value="${Math.round(c.shorts.facecam_h * 100)}"></div></div>
+        <div class="field"><label>Facecam Top Share on 9:16 Short (%)</label>
+          <input id="sSplit" type="number" min="22" max="48" value="${Math.round(c.shorts.facecam_split * 100)}"></div>
+      </div>
+      <div class="cam-viz" id="camViz"></div>
+      <div class="fg" style="margin-top:10px">
+        <div class="field"><label>Max Short Length (seconds)</label><input id="sMaxSec" type="number" min="15" max="60" value="${c.shorts.max_seconds}"></div>
+        <div class="field"><label>Auto-pick Top Shorts per VOD</label><input id="sPrefill" type="number" min="1" max="15" value="${c.shorts.prefill}"></div>
+      </div>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:13px">
+        <label><input type="checkbox" id="sAutoPolish" ${c.auto.polish_copy ? "checked" : ""}> Auto-polish titles &amp; tags in Autopilot</label>
+        <label><input type="checkbox" id="sAutoThumb" ${c.thumbnails.auto ? "checked" : ""}> Auto-generate thumbnails</label>
+        <label><input type="checkbox" id="sAiThumb" ${c.thumbnails.ai_enhance ? "checked" : ""}> Enhance thumbnails with AI (Nano Banana)</label>
+      </div>
+    </div>
+
+    <div class="acts" style="margin-top:18px">
+      <button id="cfgSave" class="primary">Save Settings</button>
+      <span style="flex:1"></span>
+      <button id="cfgClose">Close</button>
+    </div>`;
+
+  const updateViz = () => {
+    const corner = $("#sCorner").value, fw = Math.min(45, Math.max(12, +$("#sCamW").value || 24)),
+      fh = Math.min(50, Math.max(12, +$("#sCamH").value || 30)), sp = Math.min(48, Math.max(22, +$("#sSplit").value || 34));
+    const left = corner.includes("left") ? "left:0;" : "right:0;", top = corner.includes("top") ? "top:0;" : "bottom:0;";
+    $("#camViz").innerHTML = corner === "none"
+      ? `<div class="muted" style="font-size:12.5px">No facecam selected — Shorts will use gameplay framing (AI Smart / Zoom / Fill).</div>`
+      : `<div class="cam-16x9"><div class="cam-box" style="${left}${top}width:${fw}%;height:${fh}%"></div></div>
+         <div class="muted" style="font-size:16px">→</div>
+         <div class="cam-9x16"><div class="cam-top" style="height:${sp}%"></div><div class="cam-bot"></div></div>
+         <div class="muted" style="font-size:12px"><b>Split-Screen Preview:</b> Crops your ${corner.replace("_", "-")} facecam (${fw}%×${fh}%) into the top ${sp}% of the vertical Short and fills the bottom ${100 - sp}% with centered gameplay + gold karaoke captions right at the seam.</div>`;
+  };
+  ["#sCorner", "#sCamW", "#sCamH", "#sSplit"].forEach(id => $(id).oninput = updateViz);
+  updateViz();
+
+  $("#gKeySave").onclick = async () => {
+    const val = $("#gKey").value.trim();
+    try {
+      const r = await api("/api/gemini_key", {key: val});
+      $("#gKey").value = "";
+      $("#gKeySt").innerHTML = r.gemini_key.configured ? `<span style="color:var(--topic);font-weight:600">Saved: ${esc(r.gemini_key.masked)}</span>` : "Key cleared.";
+      toast(r.gemini_key.configured ? "Gemini API key saved!" : "Gemini API key cleared");
+      loadShelf();
+    } catch (e) { toast(e.message); }
+  };
+
+  $("#cfgSave").onclick = async () => {
+    const payload = {
+      sources: $("#sSources").value,
+      channel: {name: $("#sChName").value, niche: $("#sChNiche").value, tone: $("#sTone").value, links: $("#sLinks").value},
+      shorts: {
+        framing: $("#sFraming").value, facecam_corner: $("#sCorner").value,
+        facecam_w: (+$("#sCamW").value || 24) / 100, facecam_h: (+$("#sCamH").value || 30) / 100,
+        facecam_split: (+$("#sSplit").value || 34) / 100,
+        max_seconds: +$("#sMaxSec").value || 45, prefill: +$("#sPrefill").value || 5,
+      },
+      thumbnails: {auto: $("#sAutoThumb").checked, ai_enhance: $("#sAiThumb").checked, style: $("#sTStyle").value},
+      auto: {polish_copy: $("#sAutoPolish").checked},
+    };
+    try {
+      S.cfg = await api("/api/settings", payload);
+      toast("Settings saved!");
+      $("#cfgDlg").close();
+      await loadShelf();
+    } catch (e) { toast(e.message); }
+  };
+  $("#cfgClose").onclick = () => $("#cfgDlg").close();
+  $("#cfgDlg").showModal();
+}
+
+// ---------------------------------------------------------------- recording
+async function openRec(id, keep) {
+  S.view = "rec";
+  if (S.id !== id) { S.sel = null; S.tab = "beats"; S.wave = null; }
+  S.id = id;
+  S.rec = await api("/api/rec/" + encodeURIComponent(id));
+  if (!keep) document.querySelectorAll(".rec").forEach(el => el.classList.toggle("on", el.dataset.id === id));
+  const gBtn = $("#globalOutbox");
+  if (gBtn) { gBtn.classList.remove("primary"); gBtn.classList.add("quiet"); }
+  if (!S.rec.meta.is_clip && !S.rec.beats.length && S.tab === "beats" && S.rec.items.length) S.tab = "outbox";
+  if ((S.rec.meta.narrated || S.rec.meta.is_clip) && !S.rec.proxy && !S.proxyAsked.has(id)) {
+    S.proxyAsked.add(id); job({cmd: "proxy", rec: id});
+  }
+  if (!S.wave || S.wave.id !== id) {
+    api("/api/wave/" + encodeURIComponent(id)).then(w => { S.wave = {id, ...w}; drawWave(); }).catch(() => {});
+  }
+  renderRec();
+}
+
+async function openGlobalOutbox() {
+  S.view = "outbox";
+  document.querySelectorAll(".rec").forEach(el => el.classList.remove("on"));
+  const gBtn = $("#globalOutbox");
+  if (gBtn) { gBtn.classList.add("primary"); gBtn.classList.remove("quiet"); }
+  S.globalItems = (await api("/api/outbox")).items;
+  $("#main").innerHTML = `<h1>All Outbox</h1>
+    <div class="sub">Every rendered video, Short, and Compilation across all recordings — review, polish copy, generate thumbnails, and stage to YouTube in one click.</div>
+    <div id="pane" style="margin-top:16px"></div>`;
+  renderOutboxItems(S.globalItems, true);
+}
+
+function audioBadge(m) {
+  if (m.is_clip) return `<span class="flag clip">Twitch Clip</span>`;
+  if (m.audio_mode === "bleed") return `<span class="flag warn" title="Both OBS tracks contain correlated audio (${m.track_corr}). Using clean single-stream mode + neural speech detection.">Track bleed</span>`;
+  if (m.audio_mode === "mixed") return `<span class="flag" title="Single mixed audio track.">Mixed track</span>`;
+  if (m.audio_mode === "separate") return `<span class="flag ok" title="Clean separate game & mic tracks.">Separate tracks</span>`;
+  return "";
+}
+
+function renderRec() {
+  const r = S.rec, m = r.meta;
+  const ready = r.items.filter(i => i.status === "ready").length, staged = r.items.filter(i => i.status === "staged").length;
+  const firstTab = m.is_clip ? ["beats", "Clip -> Short"] : ["beats", `Beats${r.beats.length ? " (" + r.beats.length + ")" : ""}`];
+  const tabs = [firstTab, ["outbox", `Outbox${r.items.length ? " (" + (ready || !staged ? ready + " ready" : "") + (ready && staged ? ", " : "") + (staged ? staged + " on YT" : "") + ")" : ""}`]];
+  if (r.moments) tabs.push(["moments", "Visual Moments"]);
+  $("#main").innerHTML = `<h1>${esc(m.is_clip ? m.name.replace(/\.[^.]+$/, "") : niceDate(m.start))} ${audioBadge(m)}</h1>
+    <div class="sub">${esc(m.summary || (m.is_clip ? "Short Twitch Clip ready to convert straight into a vertical 9:16 Short." : m.narrated ? "Not analysed yet." : "Gameplay with little or no narration."))}
+      <span class="muted num"> · ${fmt(m.duration)} · ${esc(m.name)}</span></div>
+    <div class="places"><span class="muted">Show on disk:</span>
+      <button class="quiet" data-show="source" title="${esc(r.source)}">Recording file</button>${r.has_outbox ? `<button class="quiet" data-show="outbox">Finished videos</button>` : ""}<button class="quiet" data-show="work">Work files</button>
+      ${r.source_exists ? "" : `<span class="warn">The recording file was moved or deleted.</span>`}</div>
+    <div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}</div>
+    <div id="pane"></div>`;
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderRec(); });
+  document.querySelectorAll("[data-show]").forEach(b => b.onclick = () => api("/api/show", {rec: S.id, what: b.dataset.show}).catch(e => toast(e.message)));
+  ({beats: m.is_clip ? renderClipView : renderBeats, outbox: renderOutbox, moments: () => $("#pane").innerHTML = `<pre>${esc(r.moments)}</pre>`})[S.tab]();
+}
+
+function renderClipView() {
+  const r = S.rec, pane = $("#pane");
+  const vid = r.proxy ? `<video controls preload="metadata" src="/media/proxy/${encodeURIComponent(S.id)}"></video>`
+    : `<div class="empty" style="aspect-ratio:16/9;display:grid;place-content:center"><b>Making preview…</b>Ready in a few seconds.</div>`;
+  pane.innerHTML = `<div class="card clipcard">
+    <div>${vid}</div>
+    <div>
+      <h2 style="margin:0 0 6px;font-size:17px">1-Click Twitch Clip → Vertical Short</h2>
+      <div class="muted" style="margin-bottom:12px">Crops to 1080×1920, burns gold word-highlight karaoke captions, levels loudness to -14 LUFS, and polishes the YouTube Shorts title &amp; tags.</div>
+      <div class="acts" style="margin-top:0">
+        <label class="muted" style="font-size:12px">Layout:</label>
+        <select id="clipFrame">${FRAME_OPTS.map(([v,l]) => `<option value="${v}" ${S.shortsDefault===v?"selected":""}>${l}</option>`).join("")}</select>
+        <button id="mkClipShort" class="primary">Make Vertical Short</button>
+      </div>
+      ${r.clip_text ? `<div class="script" style="margin-top:14px"><b>Transcript:</b> ${esc(r.clip_text)}</div>` : `<div class="muted" style="margin-top:14px">No speech detected (music/gameplay clip — captions skipped automatically).</div>`}
+      <div class="muted" style="margin-top:12px;font-size:12.5px">Tip: Drop all your Twitch Clips in your Clips folder and press <b>Autopilot: Produce All</b> to batch-convert every clip + build a Weekly Compilation automatically.</div>
+    </div></div>`;
+  $("#mkClipShort").onclick = () => job({cmd: "clip", rec: S.id, framing: $("#clipFrame").value});
+}
+
+// ---------------------------------------------------------------- beats
+const beat = id => S.rec.beats.find(b => b.id === id);
+function totals() {
+  const k = S.rec.beats.filter(b => b.marks.includes("k"));
+  return {hl: k.reduce((a, b) => a + b.len, 0), nk: k.length, nt: S.rec.beats.filter(b => b.marks.includes("t")).length,
+          ns: S.rec.shorts.filter(s => s.mark === "s").length};
+}
+function renderBeats() {
+  const r = S.rec, pane = $("#pane");
+  if (!r.meta.narrated) { pane.innerHTML = `<div class="empty"><b>No narration detected</b>Press <b>Scan for visual moments</b> to let Gemini watch the gameplay and pick highlights.<br><br><button class="primary" id="mkVis">Scan for visual moments</button></div>`;
+    $("#mkVis").onclick = () => job({cmd: "beats", rec: S.id}); return; }
+  if (!r.beats.length) { pane.innerHTML = `<div class="empty"><b>No beat list yet</b>The transcript is ready. Grouping it into highlights &amp; Short hooks takes ~20 seconds.<br><br><button class="primary" id="mk">Make the beat list</button></div>`;
+    $("#mk").onclick = () => job({cmd: "beats", rec: S.id}); return; }
+  const t = totals();
+  const stars = n => "★".repeat(n) + `<span class="muted">${"★".repeat(5 - n)}</span>`;
+  const rows = r.order.map(id => { const b = beat(id); if (!b) return "";
+    const shorts = r.shorts.filter(s => s.beat === id).map(s => `<div class="shortrow" data-short="${s.id}">
+        <button class="chip s ${s.mark === "s" ? "on" : ""}" data-smark="${s.id}">Short</button>
+        <input class="title" data-hook="${s.id}" value="${esc(s.hook)}" style="font-weight:500">
+        <select data-sframe="${s.id}" title="Vertical framing mode">${FRAME_OPTS.map(([v,l]) => `<option value="${v}" ${(s.framing||S.shortsDefault)===v?"selected":""}>${l}</option>`).join("")}</select>
+        <span class="meta num">${fmt(s.len)}${s.len > 45 ? ' <span class="flag">auto-trim</span>' : ""}</span></div>`).join("");
+    return `<div class="beat ${S.sel === id ? "sel" : ""}" data-beat="${id}">
+      <div class="row"><span class="grip" draggable="true" title="Drag to reorder the highlights cut">⋮⋮</span>
+        <span class="chips"><button class="chip k ${b.marks.includes("k") ? "on" : ""}" data-mark="k">Highlights</button><button class="chip t ${b.marks.includes("t") ? "on" : ""}" data-mark="t">Topic</button></span>
+        <span class="meta num"><span class="stars" title="Standalone rating">${stars(b.standalone)}</span> · at ${fmt(b.t0)} · <b>${fmt(b.len)}</b>${b.retaken ? '<span class="flag">re-recorded</span>' : ""}${b.cuts.filter(c => c.on).length ? ` · <span>${b.cuts.filter(c => c.on).length} cut</span>` : ""}${b.fb && b.fb.payoff === 3 ? '<span class="flag pay">retake</span>' : ""}</span>
+        <input class="title" data-title="${id}" value="${esc(b.title)}"></div>
+      <div class="sum">${esc(b.summary)}</div>${shorts}</div>`; }).join("");
+  const fbCard = () => { const f = r.feedback; if (!f) return "";
+    const best = r.beats.filter(b => b.fb && b.fb.payoff === 3);
+    const fill = Object.entries(f.session.fillers).map(([k, v]) => `${k} ×${v}`).join(", ");
+    const deepLbl = S.models.deep_label || "Gemini Neon";
+    const st = r.stumbles;
+    return `<details class="card fbs" ${S.fbOpen ? "open" : ""}><summary><b>Narration feedback</b> <span class="muted">${f.source === "model" ? `${best.length} topic${best.length === 1 ? "" : "s"} worth reworking` : "counts only"} · ${f.session.wpm} wpm${fill ? " · filler: " + esc(fill) : ""}${st ? ` · ${st.count} stumbles cut` : ""}${r.trimmed && r.trimmed.length ? ` · ${r.trimmed.length} trimmed` : ""}</span></summary>
+      ${f.habits.length ? `<ul>${f.habits.map(h => `<li>${esc(h)}</li>`).join("")}</ul>` : ""}
+      ${f.trends.length || f.recurring.length ? `<div style="margin-top:8px"><b>Over time</b><ul>${[...f.recurring, ...f.trends].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+      ${best.length ? `<div style="margin-top:8px">Start with: ${best.map(b => `<button class="quiet" data-go="${b.id}">${esc(b.title)}</button>`).join("")}</div>` : ""}
+      <div class="coach"><b>Notes for the coach</b>
+        ${f.notes.length ? `<ul>${f.notes.map((n, i) => `<li>${esc(n)} <button class="quiet" data-dropnote="${i}">remove</button></li>`).join("")}</ul>` : ""}
+        <div style="display:flex;gap:6px;margin-top:6px"><input id="noteIn" placeholder="e.g. keep casual reactions; never cut chat shoutouts"><button id="noteAdd">Add</button></div></div>
+      <div class="muted" style="font-size:12px;margin-top:8px">
+        <button class="quiet" id="fbRedo" style="padding:0 4px;text-decoration:underline">Ask again</button>
+        <button class="quiet" id="fbDeep" style="padding:0 4px;text-decoration:underline">Ask with ${esc(deepLbl)}</button>
+        ${st ? `<button class="quiet" id="stAgain" style="padding:0 4px;text-decoration:underline">Re-scan stumbles</button>` : ""}</div></details>`; };
+  pane.innerHTML = `<div class="work"><div>
+      <div class="bar"><span><b class="num">${fmt(t.hl)}</b> highlights <span class="muted">(${t.nk} beats)</span></span>
+        <span><b>${t.nt}</b> topics</span><span><b>${t.ns}</b> Shorts</span><span class="grow"></span>
+        ${r.stumbles ? "" : `<button id="stGet">Find stumbles</button>`}${r.feedback ? "" : `<button id="fbGet">Narration feedback</button>`}<button id="sayAny">Re-record</button><button class="primary" id="render">Render marked cuts</button></div>
+      ${fbCard()}<div id="beats">${rows}</div></div>
+    <div class="side"><div class="card" id="side"></div></div></div>`;
+  $("#render").onclick = async () => { await saveNow(); job({cmd: "cut", rec: S.id, what: "all"}); };
+  $("#sayAny").onclick = () => openSay(null);
+  if ($("#fbGet")) $("#fbGet").onclick = () => job({cmd: "feedback", rec: S.id});
+  if ($("#fbRedo")) $("#fbRedo").onclick = () => job({cmd: "feedback", rec: S.id, force: true});
+  if ($("#fbDeep")) $("#fbDeep").onclick = () => job({cmd: "feedback", rec: S.id, deep: true});
+  if ($("#stGet")) $("#stGet").onclick = () => job({cmd: "stumbles", rec: S.id});
+  if ($("#stAgain")) $("#stAgain").onclick = () => job({cmd: "stumbles", rec: S.id, force: true});
+  const addNote = async () => { const v = $("#noteIn").value.trim(); if (!v) return;
+    try { await api("/api/coach/note", {text: v}); S.fbOpen = true; await openRec(S.id, true); toast("Saved coach note."); } catch (e) { toast(e.message); } };
+  if ($("#noteAdd")) { $("#noteAdd").onclick = addNote; $("#noteIn").onkeydown = e => { if (e.key === "Enter") addNote(); }; }
+  pane.querySelectorAll("[data-dropnote]").forEach(x => x.onclick = async () => { await api("/api/coach/note", {drop: +x.dataset.dropnote}); S.fbOpen = true; openRec(S.id, true); });
+  if ($(".fbs")) $(".fbs").ontoggle = e => { S.fbOpen = e.target.open; };
+  pane.querySelectorAll("[data-go]").forEach(x => x.onclick = () => { select(x.dataset.go); document.querySelector(`.beat[data-beat="${x.dataset.go}"]`).scrollIntoView({block: "center"}); });
+  pane.querySelectorAll(".beat").forEach(el => {
+    const id = el.dataset.beat;
+    el.querySelector(".row").onclick = e => { if (!e.target.closest("button,input,.grip")) select(id, true); };
+    el.querySelectorAll("[data-mark]").forEach(c => c.onclick = () => { const b = beat(id), k = c.dataset.mark;
+      b.marks = b.marks.includes(k) ? b.marks.replace(k, "") : b.marks + k; dirty(); renderBeats(); });
+    el.querySelector("[data-title]").onchange = e => { beat(id).title = e.target.value; dirty(); };
+    el.querySelectorAll("[data-smark]").forEach(c => c.onclick = () => { const s = S.rec.shorts.find(x => x.id === c.dataset.smark);
+      s.mark = s.mark === "s" ? "-" : "s"; dirty(); renderBeats(); });
+    el.querySelectorAll("[data-hook]").forEach(i => i.onchange = e => { S.rec.shorts.find(x => x.id === i.dataset.hook).hook = e.target.value; dirty(); });
+    el.querySelectorAll("[data-sframe]").forEach(sel => sel.onchange = async e => { e.stopPropagation();
+      try { await api("/api/short_framing", {rec: S.id, id: sel.dataset.sframe, framing: sel.value});
+        S.rec.shorts.find(x => x.id === sel.dataset.sframe).framing = sel.value; toast("Framing: " + sel.value); }
+      catch (err) { toast(err.message); } });
+    el.querySelectorAll(".shortrow").forEach(sr => sr.onclick = e => { if (!e.target.closest("button,input,select")) { select(id); playSegs(S.rec.shorts.find(x => x.id === sr.dataset.short).segs); } });
+    const grip = el.querySelector(".grip");
+    grip.ondragstart = e => { e.dataTransfer.setData("text/plain", id); e.dataTransfer.effectAllowed = "move"; };
+    el.ondragover = e => { e.preventDefault(); el.classList.add("over"); };
+    el.ondragleave = () => el.classList.remove("over");
+    el.ondrop = e => { e.preventDefault(); el.classList.remove("over"); const from = e.dataTransfer.getData("text/plain");
+      if (from && from !== id) { const o = S.rec.order.filter(x => x !== from); o.splice(o.indexOf(id), 0, from); S.rec.order = o; dirty(); renderBeats(); } };
+  });
+  renderSide();
+}
+
+function select(id, play) { S.sel = id; document.querySelectorAll(".beat").forEach(el => el.classList.toggle("sel", el.dataset.beat === id)); renderSide(); if (play) playBeat(); }
+
+const FIX = {resay: "re-say", cut: "trim", keep: "keep"};
+function fbBlock(b) {
+  const f = b.fb; if (!f) return "";
+  const deepLbl = S.models.deep_label || "Gemini Neon";
+  const word = {all: "Re-narrate", part: "Touch up a line", none: "Fine as is"}[f.rework] || "Counts only";
+  const pay = {3: "high payoff", 2: "some payoff", 1: "low payoff"}[f.payoff] || "", m = f.measured;
+  const meas = [m.wpm ? m.wpm + " wpm" : "", m.lead_in >= 1 ? "lead-in " + Math.round(m.lead_in) + "s" : "", m.longest_silence >= 2 ? "silence " + Math.round(m.longest_silence) + "s" : ""].filter(Boolean).join(" · ");
+  const verd = (t, i) => `<span class="verd"><button data-v="agree" data-vi="${i}" class="${t.verdict === "agree" ? "on" : ""}">Right</button><button data-v="disagree" data-vi="${i}" class="no ${t.verdict === "disagree" ? "on" : ""}">Wrong</button></span>`;
+  const trimSet = new Set(S.rec.trimmed || []);
+  const trimBtn = t => {
+    if (t.fix !== "cut" || !t.sentences || !t.sentences.length) return "";
+    const allTrimmed = t.sentences.every(id => trimSet.has(id));
+    return `<div class="tip-acts"><button data-trim-tip="${esc(t.sentences.join(","))}" data-trim-on="${allTrimmed ? 0 : 1}" class="${allTrimmed ? "" : "primary"}">${allTrimmed ? "Restore sentences" : "Trim " + t.sentences.length + " sentence" + (t.sentences.length > 1 ? "s" : "") + " in 1 click"}</button></div>`;
+  };
+  return `<div class="fb"><h4>Narration feedback <span class="flag ${f.payoff === 3 ? "pay" : ""}">${word}${pay ? ", " + pay : ""}</span></h4>
+    ${f.verdict ? `<div>${esc(f.verdict)}</div>` : ""}<div class="meas num">${esc(meas)}</div>
+    ${f.tips.map((t, i) => `<div class="tip ${t.fix}" data-tip="${i}">${t.fix === "keep" ? "" : verd(t, i)}<span class="area">${t.area} · ${FIX[t.fix]}</span>${esc(t.tip)}${trimBtn(t)}</div>`).join("")}
+    ${f.script ? `<details style="margin-top:8px" open><summary><b>Suggested re-record script</b></summary><div class="script readme">${esc(f.script)}</div></details>` : ""}
+    <div style="margin-top:8px"><button class="quiet" id="dive">Dive in with ${esc(deepLbl)}</button></div></div>`;
+}
+
+function drawWave() {
+  const cv = $("#wave"); const b = S.sel && beat(S.sel);
+  if (!cv || !b) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cv.clientWidth || 400, H = cv.clientHeight || 56;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const t0 = b.t0, span = Math.max(b.t1 - b.t0, 0.5);
+  const toX = t => ((t - t0) / span) * W;
+  g.fillStyle = "rgba(120,130,150,0.08)"; g.fillRect(0, 0, W, H);
+  for (const seg of b.segs || []) {
+    const x0 = Math.max(0, toX(seg[0])), x1 = Math.min(W, toX(seg[1]));
+    if (x1 <= x0) continue;
+    g.fillStyle = seg[2] > 1.05 ? "rgba(240,180,41,0.22)" : "rgba(62,207,178,0.18)";
+    g.fillRect(x0, 0, x1 - x0, H);
+  }
+  for (const s of b.sentences || []) {
+    if (!s.trimmed) continue;
+    const x0 = Math.max(0, toX(s.start)), x1 = Math.min(W, toX(s.end || s.start + 1));
+    g.fillStyle = "rgba(255,100,100,0.32)"; g.fillRect(x0, 0, Math.max(2, x1 - x0), H);
+  }
+  if (S.wave && S.wave.peaks && S.wave.peaks.length && S.wave.duration > 0) {
+    const peaks = S.wave.peaks, dur = S.wave.duration, n = peaks.length;
+    const bars = Math.max(40, Math.min(220, Math.floor(W / 2.5))), bw = W / bars;
+    for (let i = 0; i < bars; i++) {
+      const t = t0 + (i + 0.5) / bars * span;
+      const idx = Math.min(n - 1, Math.max(0, Math.floor(t / dur * n)));
+      const p = peaks[idx] || 0;
+      const kept = (b.segs || []).some(sg => t >= sg[0] && t <= sg[1]);
+      g.fillStyle = kept ? "rgba(62,207,178,0.85)" : "rgba(150,160,175,0.35)";
+      const bh = Math.max(2, p * (H - 10));
+      g.fillRect(i * bw, (H - bh) / 2, Math.max(1, bw - 0.8), bh);
+    }
+  }
+  const v = $("#v");
+  if (v && v.currentTime >= t0 && v.currentTime <= b.t1) {
+    const px = toX(v.currentTime); g.fillStyle = "#ffffff"; g.fillRect(px - 1, 0, 2, H);
+  }
+}
+
+function renderSide() {
+  const side = $("#side"); if (!side) return;
+  const b = S.sel && beat(S.sel);
+  const video = S.rec.proxy ? `<video id="v" src="/media/proxy/${encodeURIComponent(S.id)}" controls preload="metadata"></video>`
+    : `<div class="empty" style="aspect-ratio:16/9;display:grid;place-content:center"><b>Making preview copy…</b>It will appear here shortly.</div>`;
+  side.innerHTML = video + (b ? `<div class="wave-wrap"><canvas id="wave" class="wave" title="Click anywhere to seek"></canvas>
+      <div class="wave-legend"><span><i style="background:rgba(62,207,178,.7)"></i>Kept</span><span><i style="background:rgba(240,180,41,.6)"></i>Fast-fwd</span><span><i style="background:rgba(150,160,175,.3)"></i>Cut</span><span><i style="background:rgba(255,100,100,.6)"></i>Trimmed</span></div></div>
+      <div class="pv-h"><b>${esc(b.title)}</b><span class="muted num">${fmt(b.t0)} to ${fmt(b.t1)}</span><span style="flex:1"></span>
+      <span class="seg"><button class="${S.tight ? "on" : ""}" data-tight="1">Tightened</button><button class="${S.tight ? "" : "on"}" data-tight="0">Raw</button></span></div>
+      ${b.retaken ? `<div class="muted" style="font-size:12px">Re-recorded narration active. <button class="quiet" id="undoTake" style="padding:0 4px;text-decoration:underline">Restore original</button></div>` : ""}
+      <div class="script" id="script">${b.sentences.map(s => `<span data-t="${s.start}" data-id="${s.id}" class="${s.trimmed ? "trimmed" : ""}" title="${s.trimmed ? "Trimmed (double-click to restore)" : "Double-click to trim out"}">${s.parts ? s.parts.map(([t, x, on]) => x ? `<s class="cut ${on ? "" : "off"}" data-x="${x}" data-on="${on ? 1 : 0}">${esc(t)}</s>` : esc(t)).join(" ") : esc(s.text)} </span>`).join("")}</div>
+      <div class="pickbar" id="pickbar"></div>
+      <div class="acts"><button id="play" class="primary">Play beat</button><button id="again">Re-record</button>
+        <button id="one" ${b.marks.includes("t") ? "" : "disabled"}>Render topic</button></div>${fbBlock(b)}`
+    : `<div class="pv-h muted">Pick a beat to preview it, tweak marks, or click Render marked cuts.</div>`);
+  if (!b) return;
+  drawWave();
+  const wcv = $("#wave");
+  if (wcv) wcv.onclick = e => { const r = wcv.getBoundingClientRect(); const frac = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const v = $("#v"); if (v) { P.segs = null; v.playbackRate = 1; v.muted = false; v.currentTime = b.t0 + frac * (b.t1 - b.t0); drawWave(); } };
+  side.querySelectorAll("[data-tight]").forEach(x => x.onclick = () => { S.tight = x.dataset.tight === "1"; renderSide(); });
+  side.querySelectorAll("#script span").forEach(x => {
+    x.onclick = () => { const v = $("#v"); if (v) { P.segs = null; v.playbackRate = 1; v.muted = false; v.currentTime = +x.dataset.t; v.play(); } };
+    x.ondblclick = async e => { e.stopPropagation(); const on = !x.classList.contains("trimmed");
+      try { await api("/api/trim", {rec: S.id, sentences: [x.dataset.id], on}); toast(on ? "Sentence trimmed" : "Restored"); openRec(S.id, true); }
+      catch (err) { toast(err.message); } };
+  });
+  side.querySelectorAll("[data-trim-tip]").forEach(btn => btn.onclick = async e => { e.stopPropagation();
+    const ids = btn.dataset.trimTip.split(",").filter(Boolean), on = btn.dataset.trimOn === "1";
+    try { await api("/api/trim", {rec: S.id, sentences: ids, on}); toast(on ? `Trimmed ${ids.length} sentence(s)` : "Restored"); openRec(S.id, true); }
+    catch (err) { toast(err.message); } });
+  side.querySelectorAll("#script s.cut").forEach(x => x.onclick = async e => { e.stopPropagation(); const on = x.dataset.on !== "1";
+    try { await api("/api/stumble", {rec: S.id, id: x.dataset.x, on}); toast(on ? "Cut again" : "Kept"); } catch (err) { toast(err.message); }
+    openRec(S.id, true); });
+  side.querySelectorAll("[data-v]").forEach(x => x.onclick = async e => { e.stopPropagation(); const t = b.fb.tips[x.dataset.vi];
+    let v = x.dataset.v, why = ""; if (t.verdict === v) v = "";
+    else if (v === "disagree") { why = prompt("Why is it wrong? (optional)") ?? ""; }
+    try { await api("/api/verdict", {rec: S.id, beat: b.id, tip: +x.dataset.vi, verdict: v, why}); t.verdict = v; renderSide(); toast("Saved"); } catch (err) { toast(err.message); } });
+  if ($("#dive")) $("#dive").onclick = () => job({cmd: "feedback", rec: S.id, beat: b.id, deep: true});
+  if ($("#undoTake")) $("#undoTake").onclick = async () => { await job({cmd: "drop_take", rec: S.id, which: b.id});
+    if (b.marks.includes("t")) job({cmd: "cut", rec: S.id, what: "topics", only: b.id}); };
+  side.querySelectorAll("[data-tip]").forEach(x => x.onclick = e => { if (e.target.closest("button")) return;
+    const t = b.fb.tips[x.dataset.tip], on = !x.classList.contains("on");
+    side.querySelectorAll(".tip").forEach(y => y.classList.remove("on")); side.querySelectorAll("#script span").forEach(y => y.classList.remove("mark"));
+    if (!on) return; x.classList.add("on");
+    const hit = [...side.querySelectorAll("#script span")].filter(y => t.sentences.includes(y.dataset.id)); hit.forEach(y => y.classList.add("mark"));
+    if (hit.length && t.fix !== "keep") S.pickRange(hit);
+    if (hit[0]) { $("#script").scrollTop = hit[0].offsetTop - $("#script").offsetTop - 8; const v = $("#v");
+      if (v) { P.segs = null; v.pause(); v.playbackRate = 1; v.muted = false; v.currentTime = +hit[0].dataset.t; drawWave(); } } });
+  $("#play").onclick = playBeat;
+  const spans = () => [...side.querySelectorAll("#script span")];
+  const picked = () => S.pick && S.pick.beat === b.id ? S.pick.ids : [];
+  const drawPick = () => { const pk = picked(); spans().forEach(x => x.classList.toggle("pick", pk.includes(x.dataset.id)));
+    $("#pickbar").innerHTML = pk.length ? `<b>${pk.length} picked</b><button class="primary" id="pickSay">Re-record</button><button id="pickTrim">Trim out</button><button class="quiet" id="pickClear">Clear</button>`
+      : "Drag across sentences to re-record or trim. Double-click any sentence to toggle trim.";
+    if (pk.length) {
+      $("#pickSay").onclick = () => openSay(b.id, pk);
+      $("#pickTrim").onclick = async () => { try { await api("/api/trim", {rec: S.id, sentences: pk, on: true}); S.pick = null; toast(`Trimmed ${pk.length} sentence(s)`); openRec(S.id, true); } catch (err) { toast(err.message); } };
+      $("#pickClear").onclick = () => { S.pick = null; drawPick(); };
+    } };
+  const pickRange = hit => { const all = spans(); if (!hit.length) return;
+    S.pick = {beat: b.id, ids: all.slice(all.indexOf(hit[0]), all.indexOf(hit[hit.length - 1]) + 1).map(x => x.dataset.id)}; drawPick(); };
+  S.pickRange = pickRange;
+  $("#script").onmouseup = () => { const sel = getSelection(); if (!sel || sel.isCollapsed) return;
+    const hit = spans().filter(x => sel.containsNode(x, true)); sel.removeAllRanges(); pickRange(hit); };
+  drawPick();
+  $("#again").onclick = () => openSay(b.id, picked());
+  $("#one").onclick = async () => { await saveNow(); job({cmd: "cut", rec: S.id, what: "topics", only: b.id}); };
+  const v = $("#v"); if (v) v.ontimeupdate = () => { const t = v.currentTime; let now = null;
+    side.querySelectorAll("#script span").forEach(x => { if (+x.dataset.t <= t + 0.2) now = x; x.classList.remove("now"); }); if (now) now.classList.add("now"); drawWave(); };
+}
+
+const P = {segs: null, i: 0, raf: 0};
+function playBeat() { const b = beat(S.sel); if (!b) return; playSegs(S.tight ? b.segs : [[b.t0, b.t1, 1, true]]); }
+function playSegs(segs) {
+  const v = $("#v"); if (!v || !segs.length) return;
+  P.segs = segs; P.i = 0; enter(v); v.play(); cancelAnimationFrame(P.raf);
+  const tick = () => { if (!P.segs) return; const s = P.segs[P.i];
+    if (v.currentTime >= s[1] - 0.02) { if (++P.i >= P.segs.length) { v.pause(); v.playbackRate = 1; v.muted = false; P.segs = null; return; } enter(v); }
+    P.raf = requestAnimationFrame(tick); };
+  P.raf = requestAnimationFrame(tick);
+}
+function enter(v) { const s = P.segs[P.i]; if (Math.abs(v.currentTime - s[0]) > 0.06) v.currentTime = s[0];
+  v.playbackRate = Math.min(Math.max(s[2], 0.25), 8); v.muted = !s[3] && s[2] > 1.5; }
+
+function dirty() { $("#saved").textContent = "Saving…"; clearTimeout(dirty.h); dirty.h = setTimeout(saveNow, 500); }
+async function saveNow() {
+  clearTimeout(dirty.h); const r = S.rec; if (!r || !r.beats.length) return;
+  const body = {order: r.order, beats: Object.fromEntries(r.beats.map(b => [b.id, {marks: b.marks, title: b.title}])),
+                shorts: Object.fromEntries(r.shorts.map(s => [s.id, {mark: s.mark, hook: s.hook}]))};
+  try { await api(`/api/rec/${encodeURIComponent(S.id)}/marks`, body); $("#saved").textContent = "Saved"; }
+  catch (e) { $("#saved").textContent = "Save failed: " + e.message; }
+}
+
+// ---------------------------------------------------------------- outbox
+function renderOutbox() { renderOutboxItems(S.rec.items, false); }
+
+function renderOutboxItems(items, isGlobal) {
+  const yt = S.yt;
+  if (!items.length) { $("#pane").innerHTML = `<div class="empty"><b>Nothing rendered yet</b>Press <b>Autopilot: Produce All</b> at the top to process your VODs &amp; Twitch Clips automatically.</div>`; return; }
+  const canStage = it => yt.connected && it.exists && it.status === "ready";
+  const nStage = items.filter(canStage).length, nUp = items.filter(it => it.youtube).length;
+  const bar = yt.connected
+    ? `<b>YouTube</b><span class="muted grow">Connected as ${esc(yt.channel)}. Uploads go up as ${esc(yt.privacy)} drafts with title, description, tags, captions &amp; thumbnail; you click Publish in Studio.</span>
+       ${nStage ? `<button id="ytAll" class="primary">Stage all ${nStage} ready</button>` : ""}${nUp ? `<button id="ytSync">Check YouTube</button>` : ""}<button id="ytOpen" class="quiet">Connection</button>`
+    : `<b>YouTube</b><span class="muted grow">Not connected yet. Connect once to upload videos as private drafts with 1 click (or use Copy title/desc + Open folder).</span><button id="ytOpen" class="primary">Connect YouTube</button>`;
+  const ytLine = it => !it.youtube ? "" : `<div class="yt">${it.status === "posted" ? "Published" : "On YouTube as " + esc(it.youtube.privacy)}${it.youtube.done.length ? " with " + esc(it.youtube.done.join(", ")) : ""}.
+      <a href="https://studio.youtube.com/video/${encodeURIComponent(it.youtube.id)}/edit" target="_blank" rel="noopener">Open in Studio</a>
+      ${it.stale ? `<span class="warn">Re-rendered since upload.</span>` : ""}${it.youtube.notes.map(x => `<span class="warn">${esc(x)}</span>`).join("")}</div>`;
+  const asideLine = it => !it.youtube ? "" : `<div class="yt"><span class="warn">A ${esc(it.youtube.privacy)} draft is still on YouTube.</span>
+      <a href="https://studio.youtube.com/video/${encodeURIComponent(it.youtube.id)}/edit" target="_blank" rel="noopener">Delete in Studio</a></div>`;
+  const card = it => { const n = items.indexOf(it), off = it.status === "skipped", editing = S.editing.has(it.key);
+    const thumbHtml = it.kind !== "short" && it.has_thumb ? `<div class="thumb-box"><img src="/media/item_thumb?key=${encodeURIComponent(it.key)}&v=${it.thumb_ts}" alt="thumbnail"><span class="badge">thumbnail.jpg</span></div>` : "";
+    const editHtml = editing ? `<div class="editbox" data-eb="${n}">
+        <label>Title</label><input data-et="${n}" value="${esc(it.title || "")}">
+        <label>Description</label><textarea data-ed="${n}">${esc(it.description || "")}</textarea>
+        <label>Tags (comma-separated)</label><input data-eg="${n}" value="${esc((it.tags || []).join(", "))}">
+        <div class="acts" style="margin-top:4px"><button class="primary" data-esave="${n}">Save post.md</button><button class="quiet" data-ecancel="${n}">Cancel</button></div></div>` : "";
+    return `<div class="item ${it.status === "posted" ? "posted" : ""} ${off ? "skipped" : ""} ${it.kind === "short" ? "vert" : ""}">
+      ${thumbHtml}
+      ${it.exists ? `<video controls preload="metadata" src="/media/item?key=${encodeURIComponent(it.key)}#t=1.5"></video>` : `<div class="empty">${off ? "Files deleted." : "Video missing."}</div>`}
+      <h3>${esc(it.title || it.video)}</h3>
+      <div><span class="kind ${it.kind}">${it.kind}</span> <span class="muted num">${fmt(it.seconds)}${it.captions ? " · captions" : ""}${it.has_thumb ? " · thumb" : ""}${isGlobal ? " · " + esc(it.rec.slice(0, 16)) : ""}${it.status === "posted" ? " · posted" : ""}</span></div>
+      ${editing ? editHtml : `<div class="desc">${esc(it.description)}</div>`}${off ? asideLine(it) : ytLine(it)}
+      <div class="acts" style="margin-top:0">${off
+        ? `<button data-skip="${n}">Bring back</button>${it.exists ? `<button data-open="${n}">Open folder</button><button data-del="${n}" class="quiet">Delete files</button>` : ""}`
+        : `${canStage(it) ? `<button data-stage="${n}" class="primary">Stage on YouTube</button>` : ""}<button data-polish="${n}" title="Polish title, description and tags with ${esc(S.models.deep_label)}">Polish copy</button><button data-edit="${n}">${editing ? "Close" : "Edit copy"}</button>${it.kind !== "short" && it.exists ? `<button data-thumb="${n}" title="Pick best frame + bold title">Thumbnail</button><button data-thumb-ai="${n}" title="Enhance frame with ${esc(S.models.image_label)} + bold title">AI Thumb</button>` : ""}<button data-copy="title" data-n="${n}">Copy title</button><button data-copy="description" data-n="${n}">Copy desc</button>
+        <button data-open="${n}">Open folder</button><button data-post="${n}" class="${it.status === "posted" || canStage(it) ? "" : "primary"}">${it.status === "posted" ? "Not posted" : "Mark posted"}</button>${it.status === "posted" ? "" : `<button data-skip="${n}" class="quiet">Don't post</button>`}`}</div></div>`; };
+  const live = items.filter(it => it.status !== "skipped"), aside = items.filter(it => it.status === "skipped");
+  $("#pane").innerHTML = `<div class="card ytbar">${bar}</div>
+    ${live.length ? `<div class="grid">${live.map(card).join("")}</div>` : `<p class="muted">Everything here is set aside.</p>`}
+    ${aside.length ? `<details class="aside" ${S.asideOpen ? "open" : ""}><summary>Set aside (${aside.length})</summary><div class="grid">${aside.map(card).join("")}</div></details>` : ""}`;
+  const refresh = () => isGlobal ? openGlobalOutbox() : openRec(S.id, true);
+  if ($(".aside")) $(".aside").ontoggle = e => { S.asideOpen = e.target.open; };
+  document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => { const k = items[b.dataset.edit].key;
+    S.editing.has(k) ? S.editing.delete(k) : S.editing.add(k); renderOutboxItems(items, isGlobal); });
+  document.querySelectorAll("[data-ecancel]").forEach(b => b.onclick = () => { S.editing.delete(items[b.dataset.ecancel].key); renderOutboxItems(items, isGlobal); });
+  document.querySelectorAll("[data-esave]").forEach(b => b.onclick = async () => { const n = b.dataset.esave, it = items[n];
+    try {
+      const upd = await api("/api/post", {key: it.key, title: $(`[data-et="${n}"]`).value, description: $(`[data-ed="${n}"]`).value, tags: $(`[data-eg="${n}"]`).value});
+      Object.assign(it, upd); S.editing.delete(it.key); toast("Saved post.md"); renderOutboxItems(items, isGlobal);
+    } catch (e) { toast(e.message); } });
+  document.querySelectorAll("[data-polish]").forEach(b => b.onclick = () => { b.disabled = true; b.textContent = "Polishing…"; job({cmd: "copy", key: items[b.dataset.polish].key}); });
+  document.querySelectorAll("[data-thumb]").forEach(b => b.onclick = () => { b.disabled = true; job({cmd: "thumb", key: items[b.dataset.thumb].key, ai: false}); });
+  document.querySelectorAll("[data-thumb-ai]").forEach(b => b.onclick = () => { b.disabled = true; job({cmd: "thumb", key: items[b.dataset.thumbAi].key, ai: true}); });
+  document.querySelectorAll("[data-skip]").forEach(b => b.onclick = async () => { const it = items[b.dataset.skip], off = it.status !== "skipped";
+    try { await api("/api/skip", {key: it.key, skipped: off}); toast(off ? "Set aside" : "Brought back"); } catch (e) { toast(e.message); }
+    await refresh(); loadShelf(); });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = async () => { const it = items[b.dataset.del];
+    if (!confirm(`Delete the files of "${it.title}"?`)) return;
+    try { await api("/api/discard", {key: it.key}); toast("Files deleted"); } catch (e) { toast(e.message); }
+    await refresh(); });
+  $("#ytOpen").onclick = openYt;
+  if ($("#ytAll")) $("#ytAll").onclick = () => job(isGlobal ? {cmd: "stage_all_global"} : {cmd: "stage_all", rec: S.id});
+  if ($("#ytSync")) $("#ytSync").onclick = () => job({cmd: "yt_sync"});
+  document.querySelectorAll("[data-stage]").forEach(b => b.onclick = () => { b.disabled = true; b.textContent = "Queued…"; job({cmd: "stage", key: items[b.dataset.stage].key}); });
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(items[b.dataset.n][b.dataset.copy]); toast("Copied"); });
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => api("/api/show", {key: items[b.dataset.open].key}).catch(e => toast(e.message)));
+  document.querySelectorAll("[data-post]").forEach(b => b.onclick = async () => { const it = items[b.dataset.post];
+    await api("/api/posted", {key: it.key, posted: it.status !== "posted"}); await refresh(); loadShelf(); });
+}
+
+// ---------------------------------------------------------------- YouTube connection
+async function loadYt() { try { S.yt = await api("/api/yt"); } catch { S.yt = {}; } }
+function openYt() { drawYt(); $("#yt").showModal(); }
+function drawYt() {
+  const yt = S.yt, waiting = yt.login && yt.login.status === "waiting";
+  const steps = `<ol class="steps">
+      <li>Open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud</a> and create a project.</li>
+      <li>Switch on the <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>.</li>
+      <li>Open <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a>, choose External, and press Publish app.</li>
+      <li>Create an OAuth client of type <b>Desktop app</b> and download its JSON file.</li>
+      <li>${yt.configured ? `<span class="ok">Client file saved.</span> ` : ""}<label style="cursor:pointer;color:var(--accent)">${yt.configured ? "Choose a different one" : "<b>Upload client JSON to Cutting Room</b>"}<input type="file" id="ytFile" accept=".json,application/json" hidden></label></li>
+      <li><button class="primary" id="ytLogin" ${yt.configured && !waiting ? "" : "disabled"}>Sign in to YouTube</button></li></ol>`;
+  $("#ytBody").innerHTML = `<h2>${yt.connected ? "YouTube Connected" : "Connect YouTube"}</h2>
+    ${yt.connected ? `<div>Signed in as <b>${esc(yt.channel)}</b>.</div>
+      <div class="muted" style="margin-top:8px">Videos upload strictly as <b>${esc(yt.privacy)}</b> drafts. You publish in YouTube Studio.</div>`
+      : `<div class="muted">One-time setup so Cutting Room can upload private drafts with title, description, tags, captions &amp; thumbnails automatically.</div>${steps}`}
+    <div id="ytState" class="muted" style="margin-top:10px">${waiting ? `Waiting for sign-in… <a style="color:var(--accent)" href="${esc(yt.login.url)}" target="_blank" rel="noopener">Open sign-in page</a>` : yt.login && yt.login.status === "failed" ? esc(yt.login.error) : ""}</div>
+    <div class="acts">${yt.connected ? `<button id="ytOut">Disconnect</button>` : ""}<span style="flex:1"></span><button id="ytClose">Close</button></div>`;
+  $("#ytClose").onclick = () => { clearTimeout(drawYt.h); $("#yt").close(); if (S.view === "outbox") openGlobalOutbox(); else if (S.tab === "outbox" && S.rec) renderRec(); };
+  if ($("#ytOut")) $("#ytOut").onclick = async () => { S.yt = await api("/api/yt/logout", {}); drawYt(); };
+  if ($("#ytFile")) $("#ytFile").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+    try { S.yt = await api("/api/yt/secret", f, true); drawYt(); } catch (err) { $("#ytState").textContent = err.message; } };
+  if ($("#ytLogin")) $("#ytLogin").onclick = async () => {
+    const tab = window.open("", "_blank");
+    try { const r = await api("/api/yt/login", {}); if (tab) tab.location = r.url; await loadYt(); drawYt(); watchYt(); }
+    catch (err) { if (tab) tab.close(); $("#ytState").textContent = err.message; } };
+}
+function watchYt() { clearTimeout(drawYt.h); drawYt.h = setTimeout(async () => { if (!$("#yt").open) return; const was = S.yt.login && S.yt.login.status;
+  await loadYt(); if (S.yt.connected || S.yt.login.status !== was) drawYt(); if (S.yt.login.status === "waiting") watchYt(); }, 1500); }
+
+// ---------------------------------------------------------------- jobs
+async function job(body) { try { await api("/api/job", body); pollJobs(); } catch (e) { toast(e.message); } }
+async function pollJobs() {
+  clearTimeout(pollJobs.h);
+  try { S.jobs = await api("/api/jobs"); } catch { S.jobs = []; }
+  const live = S.jobs.filter(j => j.status === "running" || j.status === "queued"), run = S.jobs.find(j => j.status === "running");
+  const pill = $("#pill"); pill.classList.toggle("busy", !!live.length);
+  pill.innerHTML = live.length ? `<span class="spin"></span><span>${esc((run || live[0]).label)}${live.length > 1 ? ` <span class="muted">+${live.length - 1}</span>` : ""}
+    <span class="muted">${esc(((run || {}).log || []).slice(-1)[0] || "").slice(0, 60)}</span></span>` : (S.jobs.some(j => j.status === "failed" && !S.seen.has(j.id)) ? `<span class="st-failed">Job failed — click to see</span>` : "Idle");
+  for (const j of S.jobs) if ((j.status === "done" || j.status === "failed") && !S.seen.has(j.id)) {
+    if (j.status === "done") { S.seen.add(j.id); await loadShelf(); if (S.view === "outbox") await openGlobalOutbox(); else if (S.id) await openRec(S.id, true); toast(j.label + ": done"); }
+  }
+  if ($("#drawer").classList.contains("open")) drawJobs();
+  if (sayJob) drawSayJob();
+  pollJobs.h = setTimeout(pollJobs, live.length ? 1200 : 5000);
+}
+function drawJobs() {
+  $("#drawer").innerHTML = S.jobs.length ? S.jobs.slice().reverse().map(j => `<div class="job"><div class="l">${j.status === "running" ? '<span class="spin"></span>' : ""}
+      <span>${esc(j.label)}</span><span class="muted st-${j.status}">${j.status}${j.seconds ? " · " + fmt(j.seconds) : ""}</span></div>
+      ${j.log.length ? `<pre>${esc(j.log.join("\n"))}</pre>` : ""}</div>`).join("") : `<div class="muted">Nothing has run yet.</div>`;
+}
+$("#pill").onclick = () => { const d = $("#drawer"); d.classList.toggle("open"); S.jobs.forEach(j => j.status === "failed" && S.seen.add(j.id)); drawJobs(); };
+$("#autopilot").onclick = () => job({cmd: "factory"});
+$("#compileBtn").onclick = () => job({cmd: "compile"});
+$("#scan").onclick = () => job({cmd: "auto"});
+$("#cfgBtn").onclick = openSettings;
+$("#globalOutbox").onclick = openGlobalOutbox;
+
+// ---------------------------------------------------------------- re-record
+let rec = null, sayJob = null;
+function openSay(beatId, pick) {
+  const b = beatId && beat(beatId); sayJob = null;
+  const pk = b && pick && pick.length ? pick : null;
+  $("#sayBody").innerHTML = `<h2>${pk ? `Re-record ${pk.length} sentence(s)` : b ? "Re-record: " + esc(b.title) : "Re-record narration"}</h2>
+    ${b ? `<div class="script" style="max-height:170px">${esc(b.sentences.filter(s => !pk || pk.includes(s.id)).map(s => s.text).join(" "))}</div>` : ""}
+    <div style="margin:14px 0 4px" class="seg" id="mode">${pk ? `<button class="on" data-m="only">Exactly these</button>` : ""}<button class="${pk ? "" : "on"}" data-m="">Auto match</button><button data-m="whole">Whole topic</button><button data-m="patch">Patch only</button></div>
+    <div class="meter"><i id="lvl"></i></div>
+    <div id="sayState" class="muted">Not recording.</div>
+    <div class="acts"><button class="primary" id="recBtn">Start recording</button><label class="quiet" style="padding:6px 8px;cursor:pointer;color:var(--muted)">or use file<input type="file" id="sayFile" accept="audio/*,video/*" hidden></label>
+      <span style="flex:1"></span><button id="sayClose">Close</button></div>
+    <div id="sayLog"></div>`;
+  let mode = pk ? "only" : "";
+  $("#mode").querySelectorAll("button").forEach(x => x.onclick = () => { mode = x.dataset.m; $("#mode").querySelectorAll("button").forEach(y => y.classList.toggle("on", y === x)); });
+  const send = async blob => { $("#sayState").textContent = "Matching take…"; $("#recBtn").disabled = true;
+    try { sayJob = await api(`/api/take/${encodeURIComponent(S.id)}/${beatId || "auto"}${mode === "only" ? "?only=" + pk[0] + (pk.length > 1 ? "-" + pk[pk.length - 1] : "") : mode ? "?mode=" + mode : ""}`, blob, true); pollJobs(); }
+    catch (e) { $("#sayState").textContent = e.message; $("#recBtn").disabled = false; } };
+  $("#sayFile").onchange = e => e.target.files[0] && send(e.target.files[0]);
+  $("#recBtn").onclick = async () => {
+    if (rec) { rec.stop(); return; }
+    let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: false, noiseSuppression: true, autoGainControl: false}}); }
+    catch (e) { $("#sayState").textContent = "Could not open mic (" + e.message + ")."; return; }
+    const chunks = [], ctx = new AudioContext(), an = ctx.createAnalyser(), buf = new Uint8Array(1024), t0 = Date.now();
+    ctx.createMediaStreamSource(stream).connect(an);
+    rec = new MediaRecorder(stream); rec.ondataavailable = e => chunks.push(e.data);
+    const meter = setInterval(() => { an.getByteTimeDomainData(buf); let p = 0; for (const x of buf) p = Math.max(p, Math.abs(x - 128)); $("#lvl").style.width = Math.min(100, p / 1.28 * 1.6) + "%";
+      $("#sayState").innerHTML = `<span class="recdot"></span> Recording, ${fmt((Date.now() - t0) / 1000)}.`; }, 80);
+    rec.onstop = () => { clearInterval(meter); stream.getTracks().forEach(t => t.stop()); ctx.close(); rec = null; $("#lvl").style.width = "0"; $("#recBtn").textContent = "Start recording"; send(new Blob(chunks, {type: "audio/webm"})); };
+    rec.start(); $("#recBtn").textContent = "Stop";
+  };
+  $("#sayClose").onclick = () => { if (rec) { rec.onstop = null; rec.stop(); rec = null; } sayJob = null; $("#say").close(); };
+  $("#say").showModal();
+}
+function drawSayJob() {
+  const j = S.jobs.find(x => x.id === sayJob.id); if (!j || !$("#sayLog")) return;
+  const done = j.status === "done" || j.status === "failed";
+  $("#sayState").textContent = j.status === "done" ? "Done." : j.status === "failed" ? "Failed:" : "Working…";
+  $("#sayLog").innerHTML = `<pre style="max-height:240px;margin-top:10px">${esc(j.log.join("\n"))}</pre>`;
+  if (done) { $("#recBtn").disabled = false; if (j.status === "failed") S.seen.add(j.id); else S.pick = null; }
+}
+
+window.addEventListener("keydown", e => { if (e.code === "Space" && !e.target.closest("input,textarea,button,select") && $("#v")) { e.preventDefault(); const v = $("#v"); v.paused ? v.play() : v.pause(); } });
+loadYt().then(loadShelf).then(pollJobs).catch(e => $("#main").innerHTML = `<div class="empty"><b>Could not load</b>${esc(e.message)}</div>`);
+</script>
+</body>
+</html>

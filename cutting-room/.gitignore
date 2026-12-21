@@ -1,0 +1,14 @@
+config.toml
+user_settings.json
+library/
+outbox/
+coach/
+secrets/
+voice-inbox/
+shelf.html
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
