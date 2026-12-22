@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from cuttingroom import build, cardart, config, ingest, llm, publish, thumbs, ui  # noqa: E402
+from cuttingroom import build, cardart, config, director, ingest, llm, publish, thumbs, ui  # noqa: E402
 
 
 class StreamerFacecamSplit(unittest.TestCase):
@@ -126,6 +126,41 @@ class GenericPackagingAndPrivacy(unittest.TestCase):
             self.assertTrue(ui.shelf(cfg)["recs"][0]["archived"])
             self.assertEqual(ui.set_archived(cfg, ["clip1"], False), 1)
             self.assertFalse(ui.shelf(cfg)["recs"][0]["archived"])
+
+    def test_director_plan_allows_split_cam_and_syncs_beats_txt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            cfg = {k: (dict(v) if isinstance(v, dict) else v) for k, v in config.DEFAULTS.items()}
+            cfg["paths"] = {"sources": [], "library": root / "library", "outbox": root / "outbox", "coach": root / "coach"}
+            rec = root / "library" / "vod1"
+            rec.mkdir(parents=True)
+            ingest.save(rec, "meta.json", {"id": "vod1", "source": str(root / "v.mp4"), "name": "v.mp4",
+                                           "start": "2026-12-21T10:00:00", "duration": 60.0, "narrated": True,
+                                           "n_audio": 1, "talk_ratio": 0.6, "n_words": 10})
+            sents = [{"id": "S001", "i0": 0, "i1": 2, "start": 1.0, "end": 5.0, "text": "Intro line."},
+                     {"id": "S002", "i0": 3, "i1": 5, "start": 6.0, "end": 12.0, "text": "Big clutch play!"},
+                     {"id": "S003", "i0": 6, "i1": 8, "start": 13.0, "end": 19.0, "text": "Insane reaction!"}]
+            ingest.save(rec, "sentences.json", sents)
+            ingest.save(rec, "spans.json", [[1.0, 19.0]])
+            ingest.save(rec, "beats.json", {
+                "summary": "VOD", "source": "llm",
+                "beats": [{"id": "B01", "first": "S001", "last": "S003", "start_at": "S001",
+                           "title": "Raw", "summary": "s", "standalone": 5, "marks": ""}],
+                "shorts": [],
+            })
+            ctx = build.open_rec(cfg, "vod1")
+            plan = director.validate_plan({
+                "devlog_pitch": "Highlight arc.",
+                "devlog_beats": [{"id": "B01", "title": "Final Clutch", "start_at": "S002", "last": "S003", "trim": []}],
+                "shorts": [{"beat": "B01", "first": "S002", "last": "S003", "hook": "Insane clutch",
+                            "framing": "split_cam", "focus_x": 0.5}],
+                "dropped": [],
+            }, ctx.data, ctx.sentences, 45.0, allow_split_cam=True)
+            director.apply_plan(ctx, plan)
+            reopened = build.open_rec(cfg, "vod1")
+            self.assertEqual(reopened.data["beats"][0]["title"], "Final Clutch")
+            self.assertEqual(reopened.data["shorts"][0]["framing"], "split_cam")
+            self.assertIsNotNone(ui.recording(cfg, "vod1")["director"])
 
     def test_no_personal_or_private_strings_in_distribution(self):
         root = Path(__file__).resolve().parent.parent

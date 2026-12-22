@@ -21,7 +21,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from cuttingroom import beats as beats_mod
-from cuttingroom import build, coach, config, ff, ingest, llm, publish, thumbs, voice, youtube
+from cuttingroom import build, coach, config, director, ff, ingest, llm, publish, thumbs, voice, youtube
 from cuttingroom import feedback as feedback_mod
 from cuttingroom import stumbles as stumbles_mod
 
@@ -584,6 +584,9 @@ def main() -> None:
     p = sub.add_parser("copy", help="polish post.md title, description, and tags with Gemini")
     p.add_argument("target", nargs="?")
     p.add_argument("--key")
+    p = sub.add_parser("direct", help="AI Director: curate & render one tight Highlights video + best standalone Shorts")
+    p.add_argument("rec")
+    p.add_argument("--ai-thumb", action="store_true")
     p = sub.add_parser("yt", help="YouTube connection: status | login | logout | playlists | sync")
     p.add_argument("what", nargs="?", default="status", choices=["status", "login", "logout", "playlists", "sync"])
     args = ap.parse_args()
@@ -691,6 +694,14 @@ def main() -> None:
         if not keys:
             sys.exit("no matching outbox item found")
         polish_keys(cfg, keys)
+    elif args.cmd == "direct":
+        rid = resolve(cfg, args.rec)
+        folder = cfg["paths"]["library"] / rid
+        if not (folder / "beats.json").exists():
+            analyse(cfg, rid)
+        if cfg["stumbles"]["auto"] and not (folder / "stumbles.json").exists():
+            stumbles(cfg, rid)
+        director.direct(cfg, rid, ai_thumb=args.ai_thumb, log=log)
     elif args.cmd == "yt":
         yt(cfg, args)
 

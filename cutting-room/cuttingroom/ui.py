@@ -400,6 +400,7 @@ def recording(cfg: dict, rid: str) -> dict:
                  "has_outbox": (cfg["paths"]["outbox"] / rid).is_dir(),
                  "proxy": (ctx.folder / "proxy.mp4").exists(), "beats": [], "shorts": [], "order": [],
                  "takes": [], "trimmed": sorted(trimmed), "moments": None, "items": [],
+                 "director": ingest.load(ctx.folder, "director_notes.json"),
                  "clip_text": " ".join(s["text"] for s in ctx.sentences)[:800] if ctx.meta.get("is_clip") else ""}
     index = {s["id"]: i for i, s in enumerate(ctx.sentences)}
     fb = ingest.load(ctx.folder, "feedback.json")
@@ -809,6 +810,9 @@ class Handler(BaseHTTPRequestHandler):
             return submit(["stage", rid + "/", "--all"], "Stage everything ready on YouTube")
         if cmd == "beats":
             return submit(["beats", rid] + (["--force"] if body.get("force") else []), "Make the beat list")
+        if cmd == "direct":
+            args = ["direct", rid] + (["--ai-thumb"] if body.get("ai_thumb") else [])
+            return submit(args, "AI Director: Highlights + Shorts")
         if cmd == "feedback":
             deep, one = bool(body.get("deep")), str(body.get("beat", ""))
             if one and not re.fullmatch(r"B\d+", one):

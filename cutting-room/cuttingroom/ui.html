@@ -515,7 +515,8 @@ function renderBeats() {
   const r = S.rec, pane = $("#pane");
   if (!r.meta.narrated) { pane.innerHTML = `<div class="empty"><b>No narration detected</b>Press <b>Scan for visual moments</b> to let Gemini watch the gameplay and pick highlights.<br><br><button class="primary" id="mkVis">Scan for visual moments</button></div>`;
     $("#mkVis").onclick = () => job({cmd: "beats", rec: S.id}); return; }
-  if (!r.beats.length) { pane.innerHTML = `<div class="empty"><b>No beat list yet</b>The transcript is ready. Grouping it into highlights &amp; Short hooks takes ~20 seconds.<br><br><button class="primary" id="mk">Make the beat list</button></div>`;
+  if (!r.beats.length) { pane.innerHTML = `<div class="empty"><b>No beat list yet</b>Let the AI Director (${esc(S.models.deep_label || "Gemini Neon")}) watch this VOD and make one tight Highlights video + standalone Shorts automatically, or make beats first to curate by hand.<br><br><button class="primary" id="mkDirect">AI Director: Highlights + Shorts</button> <button id="mk">Make beat list only</button></div>`;
+    $("#mkDirect").onclick = () => job({cmd: "direct", rec: S.id});
     $("#mk").onclick = () => job({cmd: "beats", rec: S.id}); return; }
   const t = totals();
   const stars = n => "★".repeat(n) + `<span class="muted">${"★".repeat(5 - n)}</span>`;
@@ -547,14 +548,23 @@ function renderBeats() {
         <button class="quiet" id="fbRedo" style="padding:0 4px;text-decoration:underline">Ask again</button>
         <button class="quiet" id="fbDeep" style="padding:0 4px;text-decoration:underline">Ask with ${esc(deepLbl)}</button>
         ${st ? `<button class="quiet" id="stAgain" style="padding:0 4px;text-decoration:underline">Re-scan stumbles</button>` : ""}</div></details>`; };
+  const dirCard = () => { const d = r.director; if (!d) return "";
+    const qc = d.qc || {};
+    return `<details class="card fbs" ${S.dirOpen ? "open" : ""}><summary><b>AI Director notes</b> <span class="muted">${(d.beats || []).length} highlight beats · ${(d.shorts || []).length} Shorts · ${(d.trims || []).length} trims${qc.verdict ? " · QC: " + esc(qc.verdict.slice(0, 80)) : ""}</span></summary>
+      ${d.pitch ? `<div style="margin-top:8px"><b>Story arc:</b> ${esc(d.pitch)}</div>` : ""}
+      ${(d.beats || []).length ? `<div style="margin-top:6px"><b>Kept beats</b><ul>${d.beats.map(b => `<li><b>${esc(b.id)} ${esc(b.title)}</b> (${esc(b.start_at)}..${esc(b.last)})${b.why ? " — " + esc(b.why) : ""}</li>`).join("")}</ul></div>` : ""}
+      ${(d.shorts || []).length ? `<div style="margin-top:6px"><b>Curated Shorts</b><ul>${d.shorts.map(s => `<li><b>${esc(s.id)}</b> [${esc(s.framing)}] "${esc(s.hook)}"${s.why ? " — " + esc(s.why) : ""}</li>`).join("")}</ul></div>` : ""}
+      ${(d.dropped || []).length ? `<div style="margin-top:6px"><b>Intentionally cut</b><ul>${d.dropped.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}</details>`; };
   pane.innerHTML = `<div class="work"><div>
       <div class="bar"><span><b class="num">${fmt(t.hl)}</b> highlights <span class="muted">(${t.nk} beats)</span></span>
         <span><b>${t.nt}</b> topics</span><span><b>${t.ns}</b> Shorts</span><span class="grow"></span>
-        ${r.stumbles ? "" : `<button id="stGet">Find stumbles</button>`}${r.feedback ? "" : `<button id="fbGet">Narration feedback</button>`}<button id="sayAny">Re-record</button><button class="primary" id="render">Render marked cuts</button></div>
-      ${fbCard()}<div id="beats">${rows}</div></div>
+        ${r.stumbles ? "" : `<button id="stGet">Find stumbles</button>`}${r.feedback ? "" : `<button id="fbGet">Narration feedback</button>`}<button id="sayAny">Re-record</button><button id="render">Render marked cuts</button><button class="primary" id="directBtn" title="AI Director (${esc(S.models.deep_label || "Gemini Neon")}) watches the VOD, picks the best Highlights arc &amp; standalone Shorts, trims tangents, renders them, makes a thumbnail, and polishes YouTube copy">AI Director: Highlights + Shorts</button></div>
+      ${dirCard()}${fbCard()}<div id="beats">${rows}</div></div>
     <div class="side"><div class="card" id="side"></div></div></div>`;
   $("#render").onclick = async () => { await saveNow(); job({cmd: "cut", rec: S.id, what: "all"}); };
+  $("#directBtn").onclick = () => job({cmd: "direct", rec: S.id});
   $("#sayAny").onclick = () => openSay(null);
+  if (pane.querySelector(".fbs")) pane.querySelectorAll(".fbs").forEach((el, idx) => { el.ontoggle = e => { if (r.director && idx === 0) S.dirOpen = e.target.open; else S.fbOpen = e.target.open; }; });
   if ($("#fbGet")) $("#fbGet").onclick = () => job({cmd: "feedback", rec: S.id});
   if ($("#fbRedo")) $("#fbRedo").onclick = () => job({cmd: "feedback", rec: S.id, force: true});
   if ($("#fbDeep")) $("#fbDeep").onclick = () => job({cmd: "feedback", rec: S.id, deep: true});
@@ -564,7 +574,6 @@ function renderBeats() {
     try { await api("/api/coach/note", {text: v}); S.fbOpen = true; await openRec(S.id, true); toast("Saved coach note."); } catch (e) { toast(e.message); } };
   if ($("#noteAdd")) { $("#noteAdd").onclick = addNote; $("#noteIn").onkeydown = e => { if (e.key === "Enter") addNote(); }; }
   pane.querySelectorAll("[data-dropnote]").forEach(x => x.onclick = async () => { await api("/api/coach/note", {drop: +x.dataset.dropnote}); S.fbOpen = true; openRec(S.id, true); });
-  if ($(".fbs")) $(".fbs").ontoggle = e => { S.fbOpen = e.target.open; };
   pane.querySelectorAll("[data-go]").forEach(x => x.onclick = () => { select(x.dataset.go); document.querySelector(`.beat[data-beat="${x.dataset.go}"]`).scrollIntoView({block: "center"}); });
   pane.querySelectorAll(".beat").forEach(el => {
     const id = el.dataset.beat;
