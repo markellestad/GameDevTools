@@ -294,6 +294,8 @@ def cmd_factory(cfg: dict, args) -> None:
     vod_count = 0
 
     for meta in metas:
+        if meta.get("archived"):
+            continue
         rid = meta["id"]
         queue = publish.load_queue(cfg)
         if meta.get("is_clip"):
@@ -609,7 +611,7 @@ def main() -> None:
         minimum = cfg["auto"]["archive_min_minutes"] * 60
         queue = publish.load_queue(cfg)
         for meta in cmd_ingest(cfg, args):
-            if meta.get("is_clip"):
+            if meta.get("archived") or meta.get("is_clip"):
                 continue
             if not meta["narrated"]:
                 continue

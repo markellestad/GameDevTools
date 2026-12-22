@@ -56,7 +56,11 @@ aside { border-right:1px solid var(--line); overflow:auto; padding:10px; }
 .tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:999px; background:var(--panel2); color:var(--muted); margin-right:4px; }
 .tag.ready { background:var(--topic-bg); color:var(--topic); }
 .tag.clip { background:var(--clip-bg); color:var(--clip); }
-.shelf-h { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:12px 8px 6px; }
+.shelf-h { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:12px 8px 6px; display:flex; align-items:center; justify-content:space-between; }
+.shelf-h button { font-size:11px; text-transform:none; letter-spacing:0; padding:1px 7px; }
+.shelf-arch { margin-top:12px; border-top:1px solid var(--line); padding-top:6px; }
+.shelf-arch summary { cursor:pointer; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); padding:4px 8px; user-select:none; }
+.shelf-arch .rec { opacity:.72; }
 
 main { overflow:auto; padding:22px 26px 60px; }
 h1 { font-size:22px; margin:0 0 4px; }
@@ -266,16 +270,28 @@ async function loadShelf() {
         <div class="s num">${fmt(r.duration)} · ${r.is_clip ? "Twitch Clip" : (r.narrated ? r.talk + " talk" : r.talk)}</div>
         <div>${r.is_clip ? `<span class="tag clip">clip</span>` : ""}${r.beats ? `<span class="tag">${r.beats} beats</span>` : ""}${r.ready ? `<span class="tag ready">${r.ready} ready</span>` : ""}${r.staged ? `<span class="tag">${r.staged} on YT</span>` : ""}${r.posted ? `<span class="tag">${r.posted} posted</span>` : ""}${r.audio_mode === "bleed" ? `<span class="tag" style="color:var(--hi)">bleed</span>` : ""}</div>
       </div></div>`;
-  const clips = S.shelf.filter(r => r.is_clip);
-  const vods = S.shelf.filter(r => !r.is_clip && r.narrated);
-  const silent = S.shelf.filter(r => !r.is_clip && !r.narrated);
+  const active = S.shelf.filter(r => !r.archived), arch = S.shelf.filter(r => r.archived);
+  const clips = active.filter(r => r.is_clip);
+  const vods = active.filter(r => !r.is_clip && r.narrated);
+  const silent = active.filter(r => !r.is_clip && !r.narrated);
   $("#shelf").innerHTML =
-    (clips.length ? `<div class="shelf-h">Twitch Clips (${clips.length})</div>` + clips.map(row).join("") : "") +
-    (vods.length ? `<div class="shelf-h">Streams & VODs (${vods.length})</div>` + vods.map(row).join("") : "") +
-    (silent.length ? `<div class="shelf-h">Gameplay only (${silent.length})</div>` + silent.map(row).join("") : "") ||
+    (clips.length ? `<div class="shelf-h"><span>Twitch Clips (${clips.length})</span></div>` + clips.map(row).join("") : "") +
+    (vods.length ? `<div class="shelf-h"><span>Streams &amp; VODs (${vods.length})</span></div>` + vods.map(row).join("") : "") +
+    (silent.length ? `<div class="shelf-h"><span>Gameplay only (${silent.length})</span><button class="quiet" id="archGameplay" title="Tuck all gameplay-only recordings under Archived">Archive all</button></div>` + silent.map(row).join("") : "") +
+    (arch.length ? `<details class="shelf-arch" ${S.archOpen ? "open" : ""}><summary>Archived (${arch.length})</summary>${arch.map(row).join("")}</details>` : "") ||
     `<div class="empty"><b>No recordings yet</b>Open <b>Settings</b> to add your OBS &amp; Twitch Clips folders, then press <b>Autopilot: Produce All</b>.</div>`;
   document.querySelectorAll(".rec").forEach(el => el.onclick = () => { S.view = "rec"; openRec(el.dataset.id); });
-  if (S.view === "rec" && !S.id && S.shelf.length) openRec((clips[0] || vods[0] || S.shelf[0]).id);
+  if ($(".shelf-arch")) $(".shelf-arch").ontoggle = e => { S.archOpen = e.target.open; };
+  if ($("#archGameplay")) $("#archGameplay").onclick = async () => {
+    try {
+      const ids = silent.map(r => r.id);
+      await api("/api/archive", {recs: ids, archived: true});
+      toast(`Archived ${ids.length} gameplay-only recording(s)`);
+      if (ids.includes(S.id)) S.id = null;
+      await loadShelf();
+    } catch (e) { toast(e.message); }
+  };
+  if (S.view === "rec" && !S.id && (active.length || S.shelf.length)) openRec((clips[0] || vods[0] || active[0] || S.shelf[0]).id);
   if (res.needs_setup && !S.setupShown) { S.setupShown = true; openSettings(); }
 }
 
@@ -449,11 +465,22 @@ function renderRec() {
       <span class="muted num"> · ${fmt(m.duration)} · ${esc(m.name)}</span></div>
     <div class="places"><span class="muted">Show on disk:</span>
       <button class="quiet" data-show="source" title="${esc(r.source)}">Recording file</button>${r.has_outbox ? `<button class="quiet" data-show="outbox">Finished videos</button>` : ""}<button class="quiet" data-show="work">Work files</button>
+      <span style="flex:1"></span>
+      <button class="quiet" id="archRec" title="${m.archived ? "Show in the active sidebar again" : "Hide from the active sidebar (keeps your files and outbox videos)"}">${m.archived ? "Restore to sidebar" : "Archive"}</button>
       ${r.source_exists ? "" : `<span class="warn">The recording file was moved or deleted.</span>`}</div>
     <div class="tabs">${tabs.map(([k, l]) => `<button class="tab ${S.tab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}</div>
     <div id="pane"></div>`;
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; renderRec(); });
   document.querySelectorAll("[data-show]").forEach(b => b.onclick = () => api("/api/show", {rec: S.id, what: b.dataset.show}).catch(e => toast(e.message)));
+  if ($("#archRec")) $("#archRec").onclick = async () => {
+    const next = !m.archived;
+    try {
+      await api("/api/archive", {rec: S.id, archived: next});
+      toast(next ? "Archived — tucked at the bottom of the sidebar" : "Restored to sidebar");
+      if (next) { S.id = null; await loadShelf(); if (!S.id) renderRec(); }
+      else { await loadShelf(); await openRec(m.id, true); }
+    } catch (e) { toast(e.message); }
+  };
   ({beats: m.is_clip ? renderClipView : renderBeats, outbox: renderOutbox, moments: () => $("#pane").innerHTML = `<pre>${esc(r.moments)}</pre>`})[S.tab]();
 }
 

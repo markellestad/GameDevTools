@@ -111,6 +111,22 @@ class GenericPackagingAndPrivacy(unittest.TestCase):
     def test_talk_label_flags_twitch_clips(self):
         self.assertEqual(publish.talk_label({"is_clip": True, "narrated": True, "talk_ratio": 0.5, "n_words": 20}), "clip")
 
+    def test_archive_hides_and_restores_recording(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            cfg = {k: (dict(v) if isinstance(v, dict) else v) for k, v in config.DEFAULTS.items()}
+            cfg["paths"] = {"sources": [], "library": root / "library", "outbox": root / "outbox", "coach": root / "coach"}
+            rec = root / "library" / "clip1"
+            rec.mkdir(parents=True)
+            ingest.save(rec, "meta.json", {"id": "clip1", "source": str(root / "c.mp4"), "name": "c.mp4",
+                                           "start": "2026-12-21T10:00:00", "duration": 25.0, "narrated": False,
+                                           "is_clip": True, "n_audio": 1, "talk_ratio": 0.0, "n_words": 0})
+            self.assertFalse(ui.shelf(cfg)["recs"][0]["archived"])
+            self.assertEqual(ui.set_archived(cfg, ["clip1"], True), 1)
+            self.assertTrue(ui.shelf(cfg)["recs"][0]["archived"])
+            self.assertEqual(ui.set_archived(cfg, ["clip1"], False), 1)
+            self.assertFalse(ui.shelf(cfg)["recs"][0]["archived"])
+
     def test_no_personal_or_private_strings_in_distribution(self):
         root = Path(__file__).resolve().parent.parent
         forbidden = ["Users\\marke", "Users/marke", "markellestad", "Infinite Empire",

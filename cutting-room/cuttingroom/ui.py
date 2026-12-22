@@ -215,6 +215,7 @@ def shelf(cfg: dict) -> dict:
         items = [v for v in queue.values() if v["rec"] == m["id"]]
         recs.append({"id": m["id"], "name": m["name"], "start": m["start"], "duration": m["duration"],
                      "talk": publish.talk_label(m), "narrated": m["narrated"], "is_clip": bool(m.get("is_clip")),
+                     "archived": bool(m.get("archived")),
                      "summary": m.get("summary", ""), "audio_mode": m.get("audio_mode", ""),
                      "track_corr": m.get("track_corr", 0.0), "beats": m["n_beats"],
                      "ready": sum(v["status"] == "ready" for v in items),
@@ -369,13 +370,32 @@ def _beat_feedback(fb: dict | None, b: dict, rid: str, verdicts: dict) -> dict |
     return {**got, "tips": tips}
 
 
+def set_archived(cfg: dict, rids: list[str], archived: bool) -> int:
+    """Mark one or more library recordings archived/hidden from the active sidebar (without deleting files)."""
+    count = 0
+    for rid in rids:
+        rid = str(rid or "")
+        if not rid or "/" in rid or "\\" in rid or rid in (".", ".."):
+            raise ValueError("unknown recording")
+        folder = cfg["paths"]["library"] / rid
+        meta = ingest.load(folder, "meta.json")
+        if not meta:
+            raise ValueError(f"unknown recording: {rid}")
+        meta["archived"] = bool(archived)
+        ingest.save(folder, "meta.json", meta)
+        count += 1
+    if not count:
+        raise ValueError("no recordings specified")
+    return count
+
+
 def recording(cfg: dict, rid: str) -> dict:
     ctx = build.open_rec(cfg, rid)
     fps = ctx.fps
     trimmed = ctx.trimmed_ids
     default_frame = cfg["shorts"].get("framing", "split_cam")
     out: dict = {"meta": {k: ctx.meta.get(k) for k in ("id", "name", "start", "duration", "narrated", "is_clip",
-                                                         "summary", "talk_ratio", "n_audio", "audio_mode", "track_corr")},
+                                                         "archived", "summary", "talk_ratio", "n_audio", "audio_mode", "track_corr")},
                  "source": ctx.meta["source"], "source_exists": Path(ctx.meta["source"]).exists(),
                  "has_outbox": (cfg["paths"]["outbox"] / rid).is_dir(),
                  "proxy": (ctx.folder / "proxy.mp4").exists(), "beats": [], "shorts": [], "order": [],
@@ -728,6 +748,10 @@ class Handler(BaseHTTPRequestHandler):
             elif parts[:2] == ["api", "discard"]:
                 publish.discard(cfg, body.get("key", ""))
                 self._json({"ok": True})
+            elif parts[:2] == ["api", "archive"]:
+                rids = body.get("recs") if isinstance(body.get("recs"), list) else ([body["rec"]] if body.get("rec") else [])
+                n = set_archived(cfg, rids, bool(body.get("archived", True)))
+                self._json({"ok": True, "count": n})
             elif parts[:2] == ["api", "show"]:
                 show(where(cfg, body))
                 self._json({"ok": True})
