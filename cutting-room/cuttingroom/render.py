@@ -108,6 +108,26 @@ def seg_key(meta: dict, seg: Seg, lv: dict, cfg: dict) -> str:
     return hashlib.sha1(blob.encode()).hexdigest()[:20]
 
 
+def atempo_chain(speed: float) -> str:
+    """Chain ffmpeg `atempo` filters within [0.5, 2.0] per stage.
+
+    Single-stage `atempo` > 2.0 can fail with ENOMEM (-12) in FFmpeg 8.1+ and degrades audio quality.
+    """
+    if abs(speed - 1.0) <= 1e-6 or speed <= 0:
+        return ""
+    stages: list[str] = []
+    rem = float(speed)
+    while rem > 2.0 + 1e-6:
+        stages.append("atempo=2.0")
+        rem /= 2.0
+    while rem < 0.5 - 1e-6:
+        stages.append("atempo=0.5")
+        rem /= 0.5
+    if abs(rem - 1.0) > 1e-6 or not stages:
+        stages.append(f"atempo={rem:.6f}")
+    return ",".join(stages) + ","
+
+
 def seg_command(meta: dict, seg: Seg, lv: dict, cfg: dict, out: Path) -> list:
     fps = cfg["render"]["fps"]
     frames = seg.frames(fps)
@@ -124,7 +144,7 @@ def seg_command(meta: dict, seg: Seg, lv: dict, cfg: dict, out: Path) -> list:
     fades = (f"afade=t=in:d={fade}," if seg.fade_in else "") + \
             (f"afade=t=out:st={max(out_dur - fade, 0):.4f}:d={fade}," if seg.fade_out else "")
     tail = f"aformat=sample_fmts=fltp:channel_layouts=stereo,{fades}apad,atrim=duration={out_dur:.6f}[a]"
-    tempo = f"atempo={seg.speed:.4f}," if abs(seg.speed - 1.0) > 1e-6 else ""
+    tempo = atempo_chain(seg.speed)
     extra_input: list = []
     vfx = voice_fx(cfg, mixed=False)
     mfx = voice_fx(cfg, mixed=True)

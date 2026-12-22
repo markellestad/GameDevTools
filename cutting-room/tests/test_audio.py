@@ -92,6 +92,20 @@ class VoiceDynamicsAndBleedRender(unittest.TestCase):
         cmd_off = " ".join(str(c) for c in render.seg_command(sep_meta, seg, lv, cfg_off, Path("o.mov")))
         self.assertNotIn("acompressor", cmd_off)
 
+    def test_atempo_chain_stays_within_safe_bounds(self):
+        self.assertEqual(render.atempo_chain(1.0), "")
+        self.assertEqual(render.atempo_chain(5.176), "atempo=2.0,atempo=2.0,atempo=1.294000,")
+        self.assertEqual(render.atempo_chain(8.0), "atempo=2.0,atempo=2.0,atempo=2.000000,")
+        self.assertEqual(render.atempo_chain(0.25), "atempo=0.5,atempo=0.500000,")
+        cfg = self._cfg("broadcast")
+        lv = {"mic_gain": 2.0, "game_gain": 15.0}
+        seg = edl.Seg(1150.9333, 1163.8833, 5.176, False)
+        mixed_meta = {"source": "a.mp4", "name": "a.mp4", "width": 1920, "height": 1080,
+                      "n_audio": 1, "mic_stream": 0, "audio_mode": "mixed"}
+        cmd = " ".join(str(c) for c in render.seg_command(mixed_meta, seg, lv, cfg, Path("o.mov")))
+        self.assertIn("atempo=2.0,atempo=2.0,atempo=1.294000,", cmd)
+        self.assertNotIn("atempo=5.176", cmd)
+
 
 if __name__ == "__main__":
     unittest.main()
