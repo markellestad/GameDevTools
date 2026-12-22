@@ -825,12 +825,23 @@ async function pollJobs() {
   clearTimeout(pollJobs.h);
   try { S.jobs = await api("/api/jobs"); } catch { S.jobs = []; }
   const live = S.jobs.filter(j => j.status === "running" || j.status === "queued"), run = S.jobs.find(j => j.status === "running");
-  const pill = $("#pill"); pill.classList.toggle("busy", !!live.length);
-  pill.innerHTML = live.length ? `<span class="spin"></span><span>${esc((run || live[0]).label)}${live.length > 1 ? ` <span class="muted">+${live.length - 1}</span>` : ""}
-    <span class="muted">${esc(((run || {}).log || []).slice(-1)[0] || "").slice(0, 60)}</span></span>` : (S.jobs.some(j => j.status === "failed" && !S.seen.has(j.id)) ? `<span class="st-failed">Job failed — click to see</span>` : "Idle");
-  for (const j of S.jobs) if ((j.status === "done" || j.status === "failed") && !S.seen.has(j.id)) {
-    if (j.status === "done") { S.seen.add(j.id); await loadShelf(); if (S.view === "outbox") await openGlobalOutbox(); else if (S.id) await openRec(S.id, true); toast(j.label + ": done"); }
+  const finished = S.jobs.filter(j => j.status === "done" || j.status === "failed");
+  const lastDone = finished.length ? finished[finished.length - 1] : null;
+  if (!S.jobsBooted) {
+    S.jobsBooted = true;
+    for (const j of finished) if (j !== lastDone || j.status === "done") S.seen.add(j.id);
   }
+  const newlyDone = finished.filter(j => j.status === "done" && !S.seen.has(j.id));
+  if (newlyDone.length) {
+    for (const j of finished) S.seen.add(j.id);
+    await loadShelf();
+    if (S.view === "outbox") await openGlobalOutbox(); else if (S.id) await openRec(S.id, true);
+    toast(newlyDone[newlyDone.length - 1].label + ": done");
+  }
+  const pill = $("#pill"); pill.classList.toggle("busy", !!live.length);
+  const showFail = !live.length && lastDone && lastDone.status === "failed" && !S.seen.has(lastDone.id);
+  pill.innerHTML = live.length ? `<span class="spin"></span><span>${esc((run || live[0]).label)}${live.length > 1 ? ` <span class="muted">+${live.length - 1}</span>` : ""}
+    <span class="muted">${esc(((run || {}).log || []).slice(-1)[0] || "").slice(0, 60)}</span></span>` : (showFail ? `<span class="st-failed">Job failed — click to see</span>` : "Idle");
   if ($("#drawer").classList.contains("open")) drawJobs();
   if (sayJob) drawSayJob();
   pollJobs.h = setTimeout(pollJobs, live.length ? 1200 : 5000);

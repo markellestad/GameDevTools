@@ -241,7 +241,8 @@ def shelf(cfg: dict) -> dict:
 def all_outbox(cfg: dict) -> dict:
     items = [_item_view(k, v) for k, v in publish.load_queue(cfg).items()]
     status_ord = {"ready": 0, "staged": 1, "posted": 2, "skipped": 3}
-    items.sort(key=lambda v: (status_ord.get(v["status"], 9), v.get("made", "")))
+    items.sort(key=lambda v: v.get("made", ""), reverse=True)
+    items.sort(key=lambda v: status_ord.get(v["status"], 9))
     return {"items": items}
 
 
